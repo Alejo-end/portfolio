@@ -15,7 +15,7 @@ export const projects: Project[] = [
       { label: "mcu", value: "XIAO ESP32-S3 Plus · 8 MB PSRAM" },
       { label: "size", value: "78 × 78 × 26 mm · printed ASA · tripod thread" },
     ],
-    videos: [{ src: "/videos/afterhear-demo.mp4", poster: "/videos/afterhear-demo-poster.jpg", caption: "demo film, Nuuksio" }],
+    videos: [{ src: "/videos/afterhear-demo.mp4", poster: "/videos/afterhear-demo-poster.jpg", caption: "demo film, Kallio" }],
     liveUrl: "https://alejo-end.github.io/afterhear-site/",
     year: 2026,
   },
