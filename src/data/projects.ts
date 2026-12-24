@@ -12,7 +12,7 @@ export const projects: Project[] = [
       { label: "memory", value: "25 s of the past · stereo · 48 kHz · RAM only" },
       { label: "files", value: "WAV · 32 bit float · one per take" },
       { label: "mics", value: "2 × MEMS in the side walls, 78 mm apart" },
-      { label: "mcu", value: "XIAO ESP32-S3 · 8 MB PSRAM" },
+      { label: "mcu", value: "XIAO ESP32-S3 Plus · 8 MB PSRAM" },
       { label: "size", value: "78 × 78 × 26 mm · printed ASA · tripod thread" },
     ],
     videos: [{ src: "/videos/afterhear-demo.mp4", poster: "/videos/afterhear-demo-poster.jpg", caption: "demo film, Nuuksio" }],
