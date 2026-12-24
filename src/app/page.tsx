@@ -9,7 +9,7 @@ import { Featured, type FeaturedItem } from "@/components/koivu/Featured";
 import { projectRow } from "@/components/koivu/projectRow";
 
 // The projects shown big on the home page, top first.
-const FEATURED = ["four", "h2h", "stray", "reins", "weather"];
+const FEATURED = ["afterhear", "four", "h2h", "stray", "reins", "weather"];
 
 export const metadata: Metadata = {
     description:
@@ -36,7 +36,7 @@ export default function Home() {
         };
     });
 
-    // The showcase, in this order, four first.
+    // The showcase, in this order, Afterhear first.
     const featured: FeaturedItem[] = [];
     for (const alias of FEATURED) {
         const project = projects.find((p) => p.alias === alias);

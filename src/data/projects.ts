@@ -2,6 +2,24 @@ import { Project } from "@/app/types"
 
 export const projects: Project[] = [
   {
+    title: "Afterhear",
+    description:
+      "A pocket field recorder that keeps the past. It listens all the time into a memory of 25 seconds. A bird, a door, a tram bell: you hear it, then press KEEP, and the sound that already happened is saved to the card. Two mics in the side walls and no level to set. In development: the board and the case are designed and checked, the first board is next.",
+    software: ["KiCad", "FreeCAD", "Arduino", "three.js"],
+    alias: "afterhear",
+    kind: "hardware",
+    specs: [
+      { label: "memory", value: "25 s of the past · stereo · 48 kHz · RAM only" },
+      { label: "files", value: "WAV · 32 bit float · one per take" },
+      { label: "mics", value: "2 × MEMS in the side walls, 78 mm apart" },
+      { label: "mcu", value: "XIAO ESP32-S3 · 8 MB PSRAM" },
+      { label: "size", value: "78 × 78 × 26 mm · printed ASA · tripod thread" },
+    ],
+    videos: [{ src: "/videos/afterhear-demo.mp4", poster: "/videos/afterhear-demo-poster.jpg", caption: "demo film, Nuuksio" }],
+    liveUrl: "https://alejo-end.github.io/afterhear-site/",
+    year: 2026,
+  },
+  {
     title: "Stray",
     description:
       "A spectral processor for a field recording, played from a MIDI keyboard. Play soft and the sound stays calm, play harder and it gets restless, then chaotic, moving around the room as it goes. Midterm for Programming in Max 1 at Sibelius Academy. The patch will be published soon.",
@@ -29,6 +47,7 @@ export const projects: Project[] = [
     specs: [
       { label: "guitar side", value: "VL53L1X ToF · 16 LED ring · OLED · encoder · LiPo · 2 Mustang slide switches" },
       { label: "box", value: "8 × 8 ToF · USB MIDI · DIN out · EXP · FOOT · OLED · LED bar" },
+      { label: "box case", value: "92.5 × 100.9 × 29.2 mm, printed, takes a full step" },
       { label: "link", value: "ESP-NOW, 2 to 4 ms" },
       { label: "mcu", value: "2 × XIAO ESP32-S3" },
       { label: "build", value: "printed pickguard and case · boards assembled by JLCPCB" },
@@ -60,7 +79,7 @@ export const projects: Project[] = [
   {
     title: "four",
     description:
-      "Live sampler for norns with four stereo tracks. Each track records its own take and plays it back as tape, grains, one of two time stretches or Mutable Instruments Clouds, then through its own filter, two effects and sends. Scenes crossfade between any two sounds. I wrote the DSP that SuperCollider lacked in C++. The website goes through every page on the real screen.",
+      "Live sampler for norns with four stereo tracks. Each track records its own take and plays it back as tape, grains, one of two time stretches or Mutable Instruments Clouds, then through its own filter, two effects and sends. A tape loop under the tracks records what you play and cuts into eight pads. Scenes crossfade between any two sounds. I wrote the DSP that SuperCollider lacked in C++. In public beta, one line to install. The website goes through every page on the real screen.",
     materials: ["norns"],
     software: ["Lua", "SuperCollider", "C++", "softcut"],
     alias: "four",
@@ -69,9 +88,10 @@ export const projects: Project[] = [
     specs: [
       { label: "tracks", value: "4 stereo · 60 s takes" },
       { label: "voices", value: "PLAY · GRAIN · WARP · PV · CLOUD" },
-      { label: "effects", value: "chorus · flanger · wobble · resonator · ring · echo" },
+      { label: "effects", value: "chorus · flanger · wobble · resonator · ring · echo · pitch · frequency shift · vowel" },
       { label: "space", value: "bucket brigade delay · eight-line room" },
       { label: "control", value: "3 keys · 3 encoders · grid · MIDI" },
+      { label: "case", value: "printed shieldXL case, black PETG" },
       { label: "dsp", value: "own UGens in C++ (FourStretch)" },
     ],
     prototype: {
@@ -103,17 +123,18 @@ export const projects: Project[] = [
   {
     title: "H2H",
     description:
-      "USB MIDI between two computers, both ways, no drivers. TRS MIDI in and out, type A or B. SysEx passes in one piece. One cable powers both sides. With only a charger, MIDI IN plays MIDI OUT. A panic button stops every note. Bare copper art under a thin OSP coat: each unit ages its own way. First units built and tested. On Tori soon.",
-    materials: ["black FR-4", "OSP copper", "hardwood", "M2 spacers"],
+      "USB MIDI between two computers, both ways, no drivers. TRS MIDI in and out, type A or B. SysEx passes in one piece. One cable powers both sides. With only a charger, MIDI IN plays MIDI OUT. A panic button stops every note. Bare copper art under a thin OSP coat: each unit ages its own way. Built and tested, in a printed frame you can print yourself. Firmware updates and a test of every port run in the browser. A few spares: ask on GitHub.",
+    materials: ["black FR-4", "OSP copper", "printed PLA frame", "hardwood", "M2 spacers"],
     software: ["KiCad", "FreeCAD", "Python", "Arduino", "TinyUSB"],
     alias: "h2h",
     kind: "hardware",
     specs: [
       { label: "ports", value: "2 × USB-C MIDI · TRS in · TRS out" },
       { label: "mcu", value: "2 × XIAO RP2040" },
-      { label: "case", value: "65.7 × 44.9 × 9.9 mm, PCB sandwich" },
+      { label: "case", value: "70.2 × 49.4 × 13.4 mm, PCB plates in a printed frame" },
       { label: "alt case", value: "62.4 × 47.3 × 10.4 mm, hardwood, PCB lid" },
       { label: "board", value: "2 layers, assembled by JLCPCB" },
+      { label: "update", value: "in Chrome or Edge, no program to install" },
       { label: "batch", value: "20, numbered" },
     ],
     prototype: {
