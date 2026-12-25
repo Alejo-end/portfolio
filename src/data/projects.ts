@@ -4,7 +4,7 @@ export const projects: Project[] = [
   {
     title: "Afterhear",
     description:
-      "A pocket field recorder that keeps the past. It listens all the time into a memory of 25 seconds. A bird, a door, a tram bell: you hear it, then press KEEP, and the sound that already happened is saved to the card. Two mics in the side walls and no level to set. The case is soft white nylon with a small display window. In development: the board and the case are designed and checked, the first board is next.",
+      "A pocket field recorder that keeps the past. It listens all the time into a memory of 25 seconds. A bird, a door, a tram bell: you hear it, then press KEEP, and the sound that already happened is saved to the card. Two mics in the side walls and no level to set. The case is soft white nylon. In development: the board and the case are designed and checked, the first board is next.",
     software: ["KiCad", "FreeCAD", "Arduino", "three.js"],
     alias: "afterhear",
     kind: "hardware",
