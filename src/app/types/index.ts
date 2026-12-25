@@ -19,10 +19,22 @@ export interface CodeSnippet {
   code: string;
 }
 
+/** One piece of a credit line: plain text, or a link when href is set. */
+export interface CreditPart {
+  text: string;
+  href?: string;
+  /** Tooltip and accessible name of the link, when the text alone is too short to say where it goes. */
+  title?: string;
+  /** Text put before this part. Default " · ". */
+  before?: string;
+}
+
 export interface ProjectVideo {
   src: string;
   poster?: string;
   caption?: string;
+  /** Lines under the caption, each made of parts joined with a middle dot. */
+  credits?: CreditPart[][];
 }
 
 /** One "label ..... value" line on a spec sheet. */

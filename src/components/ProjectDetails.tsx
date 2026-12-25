@@ -404,7 +404,7 @@ export function ProjectDetails({ project, no, gallery = [], prototypeGallery = [
     return (
       <div className={videos.length > 1 || project.videosAt === "end" ? "grid gap-4 md:grid-cols-2" : undefined}>
         {videos.map((video, i) => (
-          <Figure key={video.src} index={i + 1} caption={video.caption}>
+          <Figure key={video.src} index={i + 1} caption={video.caption} credits={video.credits}>
             <div className="overflow-hidden bg-secondary">
               <HeroVideo src={video.src} poster={video.poster} />
             </div>

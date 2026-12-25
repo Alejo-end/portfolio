@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { Spec } from '@/app/types'
+import type { CreditPart, Spec } from '@/app/types'
 import { SpecList } from './SpecList'
 
 interface SpecSheetProps {
@@ -56,13 +56,42 @@ export function SpecSheet({
 }
 
 /** A numbered plate under a picture or video: "01 demo". */
-export function Figure({ index, caption, children }: { index: number; caption?: string; children: ReactNode }) {
+export function Figure({
+    index,
+    caption,
+    credits = [],
+    children,
+}: {
+    index: number
+    caption?: string
+    /** Source lines under the caption, in the same small type. */
+    credits?: CreditPart[][]
+    children: ReactNode
+}) {
     return (
         <figure className="space-y-2">
             {children}
-            <figcaption className="label flex gap-2">
-                <span className="tabular-nums text-foreground">{String(index).padStart(2, '0')}</span>
-                {caption && <span>{caption}</span>}
+            <figcaption className="label space-y-1">
+                <span className="flex gap-2">
+                    <span className="tabular-nums text-foreground">{String(index).padStart(2, '0')}</span>
+                    {caption && <span>{caption}</span>}
+                </span>
+                {credits.map((line, i) => (
+                    <span key={i} className="block">
+                        {line.map((part, j) => (
+                            <span key={j}>
+                                {j > 0 && (part.before ?? ' · ')}
+                                {part.href ? (
+                                    <a href={part.href} title={part.title} aria-label={part.title} target="_blank" rel="noopener noreferrer">
+                                        {part.text}
+                                    </a>
+                                ) : (
+                                    part.text
+                                )}
+                            </span>
+                        ))}
+                    </span>
+                ))}
             </figcaption>
         </figure>
     )

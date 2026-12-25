@@ -4,7 +4,7 @@ export const projects: Project[] = [
   {
     title: "Afterhear",
     description:
-      "A pocket field recorder that keeps the past. It listens all the time into a memory of 25 seconds. A bird, a door, a tram bell: you hear it, then press KEEP, and the sound that already happened is saved to the card. Two mics in the side walls and no level to set. In development: the board and the case are designed and checked, the first board is next.",
+      "A pocket field recorder that keeps the past. It listens all the time into a memory of 25 seconds. A bird, a door, a tram bell: you hear it, then press KEEP, and the sound that already happened is saved to the card. Two mics in the side walls and no level to set. The case is soft white nylon with a small display window. In development: the board and the case are designed and checked, the first board is next.",
     software: ["KiCad", "FreeCAD", "Arduino", "three.js"],
     alias: "afterhear",
     kind: "hardware",
@@ -13,9 +13,35 @@ export const projects: Project[] = [
       { label: "files", value: "WAV · 32 bit float · one per take" },
       { label: "mics", value: "2 × MEMS in the side walls, 78 mm apart" },
       { label: "mcu", value: "XIAO ESP32-S3 Plus · 8 MB PSRAM" },
-      { label: "size", value: "78 × 78 × 26 mm · printed ASA · tripod thread" },
+      { label: "size", value: "80 × 80 × 27 mm · white nylon · tripod thread" },
     ],
-    videos: [{ src: "/videos/afterhear-demo.mp4", poster: "/videos/afterhear-demo-poster.jpg", caption: "demo film, Kallio" }],
+    videos: [
+      {
+        src: "/videos/afterhear-demo.mp4",
+        poster: "/videos/afterhear-demo-poster.jpg",
+        caption: "demo film, Kallio",
+        credits: [
+          [
+            { text: "Map" },
+            {
+              text: "National Land Survey of Finland",
+              href: "https://www.maanmittauslaitos.fi/en/maps-and-spatial-data/datasets-and-interfaces/product-descriptions/elevation-model-2-m",
+            },
+            { text: "CC BY 4.0", href: "https://creativecommons.org/licenses/by/4.0/" },
+          ],
+          [
+            { text: "Birdsong" },
+            { text: "Oona Räisänen", href: "https://commons.wikimedia.org/wiki/User:Mysid" },
+            { text: "Wikimedia Commons, public domain" },
+            { text: "1", href: "https://commons.wikimedia.org/wiki/File:Turdus_merula_2.ogg", title: "Blackbird recording", before: " (" },
+            { text: "2", href: "https://commons.wikimedia.org/wiki/File:Passer_domesticus.ogg", title: "House sparrow recording", before: ", " },
+            { text: "3", href: "https://commons.wikimedia.org/wiki/File:Corvus_cornix.ogg", title: "Hooded crow recording", before: ", " },
+            { text: ")", before: "" },
+          ],
+          [{ text: "Images" }, { text: "rendered from the KiCad and FreeCAD models" }, { text: "code written with AI assistance" }],
+        ],
+      },
+    ],
     liveUrl: "https://alejo-end.github.io/afterhear-site/",
     year: 2026,
   },
