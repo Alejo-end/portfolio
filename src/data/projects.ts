@@ -13,7 +13,7 @@ export const projects: Project[] = [
       { label: "files", value: "WAV · 32 bit float · one per take" },
       { label: "mics", value: "2 × MEMS in the side walls, 78 mm apart" },
       { label: "mcu", value: "XIAO ESP32-S3 Plus · 8 MB PSRAM" },
-      { label: "size", value: "80 × 80 × 27 mm · white nylon · tripod thread" },
+      { label: "size", value: "80 × 80 × 27 mm · white nylon · strap slot · tripod thread" },
     ],
     videos: [
       {
