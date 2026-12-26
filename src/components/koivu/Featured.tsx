@@ -163,8 +163,9 @@ function Row({ item, lead }: { item: FeaturedItem; lead: boolean }) {
                             width={m.width ?? 0}
                             height={m.height ?? 0}
                             sizes={m.width && m.height ? stripSizes(m.width / m.height) : '(min-width: 1024px) 40vw, 90vw'}
-                            loading={lead && i < 3 ? 'eager' : 'lazy'}
-                            fetchPriority={lead && i === 0 ? 'high' : undefined}
+                            // The very first picture is the largest thing on a phone's
+                            // first screen, so its fetch starts from the page head.
+                            {...(lead && i === 0 ? { preload: true } : { loading: lead && i < 3 ? 'eager' : 'lazy' })}
                             className="h-full w-auto"
                         />
                         {m.video && (
