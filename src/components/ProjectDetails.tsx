@@ -197,6 +197,8 @@ export function ProjectDetails({ project, no, gallery = [], prototypeGallery = [
               key={file.url}
               type="button"
               onClick={() => openCarousel(index)}
+              // Only read on a phone, where the mood board's columns dissolve.
+              style={{ order: i + 1 }}
               aria-label={`Open ${name || "media"}${sound ? ", with sound" : ""} (${index + 1} of ${media.length})`}
               className="relative block w-full break-inside-avoid mb-4 overflow-hidden cursor-pointer transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
@@ -267,10 +269,13 @@ export function ProjectDetails({ project, no, gallery = [], prototypeGallery = [
       const shape = file.width && file.height ? file.width / file.height : ratios[file.poster ?? file.url]
       shortest.height += 1 / (shape ?? 1)
     })
+    // The server cannot know the screen, so it sends four columns. On a phone
+    // the columns dissolve and `order` puts the tiles back in file order,
+    // which is exactly the one column drawn after load: nothing jumps.
     return (
-      <div className="flex items-start gap-4">
+      <div className="flex items-start gap-4 max-sm:flex-col max-sm:items-stretch max-sm:gap-0">
         {stacks.map((stack, c) => (
-          <div key={c} className="flex min-w-0 flex-1 flex-col">
+          <div key={c} className="flex min-w-0 flex-1 flex-col max-sm:contents">
             {c === 0 && codeBoxes}
             {stack.items.map((i) => renderTile(files[i], i))}
           </div>
