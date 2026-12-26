@@ -90,6 +90,12 @@ export interface Project {
   videos?: ProjectVideo[];
   /** 'end' moves the videos to the bottom of the page, after the gallery and the prototype. */
   videosAt?: "top" | "end";
+  /**
+   * A short silent loop for the home page strip, made for it: a few seconds,
+   * under a megabyte, with a smaller copy for phones. When set, the strip shows
+   * it first and leaves the longer videos to the project's page.
+   */
+  preview?: { src: string; small?: string; poster: string };
   /** Sounds, shown after the videos. Nothing loads until play is pressed. */
   audio?: ProjectAudio[];
   githubUrl?: string;
