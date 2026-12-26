@@ -231,7 +231,11 @@ export function NoTicket({ top }: { top?: React.ReactNode }) {
                                 {ui.clock}
                                 {ui.cash && <span className="text-[#f2d25e]"> {ui.cash}</span>}
                             </span>
-                            <span className="truncate text-[#f2d25e]">{ui.where}</span>
+                            <span className="flex min-w-0 gap-2 text-[#f2d25e]">
+                                <span className="truncate">{ui.where}</span>
+                                {/* Seconds to the next stop while they check: up here, so the box below keeps its size. */}
+                                {ui.countdown && <span className="shrink-0 tabular-nums">{ui.countdown}</span>}
+                            </span>
                             <span aria-label={`Attention ${ui.heat} of 3`} className="flex shrink-0 items-center gap-1.5">
                                 {[0, 1, 2].map((i) => (
                                     <span key={i} className={`inline-block h-3 w-3 ${i < ui.heat ? 'bg-[#cf3a2f]' : 'border-2 border-white/25'}`} />
@@ -267,7 +271,7 @@ export function NoTicket({ top }: { top?: React.ReactNode }) {
                         </div>
                         {/* The text box: a double white border, the way RPG dialogue boxes are drawn. */}
                         <div
-                            className="min-h-[6.5rem] space-y-2 border-2 border-white bg-black px-4 py-3 text-[14px] leading-relaxed shadow-[inset_0_0_0_2px_#000,inset_0_0_0_4px_rgba(255,255,255,0.35)] max-sm:mx-3 sm:min-h-[6rem] sm:text-[16px]"
+                            className="min-h-[8.5rem] space-y-2 border-2 border-white bg-black px-4 py-3 text-[14px] leading-relaxed shadow-[inset_0_0_0_2px_#000,inset_0_0_0_4px_rgba(255,255,255,0.35)] max-sm:mx-3 sm:min-h-[6rem] sm:text-[16px]"
                             aria-live="polite"
                         >
                             <Typed text={ui.caption} />
@@ -277,7 +281,6 @@ export function NoTicket({ top }: { top?: React.ReactNode }) {
                                     <span className="uppercase">kontrollit hki:</span> {ui.tip}
                                 </p>
                             )}
-                            {ui.countdown && <p className="uppercase text-[#f2d25e]">{ui.countdown}</p>}
                             {ui.phase === 'outro' && fresh.length > 0 && (
                                 <p className="text-[#f2d25e]">New: {fresh.map((id) => ACHIEVEMENTS.find((a) => a.id === id)?.name).join(', ')}.</p>
                             )}

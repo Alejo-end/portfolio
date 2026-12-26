@@ -3741,7 +3741,7 @@ export function uiOf(g: Game): Ui {
         clock: g.home && g.phase !== 'title' ? `${clockText(g.clock)} · ${phoneLeft(g)}%` : clockText(g.clock),
         where: choosing ? stops[0].name : riding ? `> ${stops[g.at + 1]?.name ?? ''}` : stops[Math.min(g.at, lastStop(g))].name,
         heat: g.heat,
-        countdown: g.phase === 'ride' && g.sweep ? `next stop ${Math.max(0, left)} s` : '',
+        countdown: g.phase === 'ride' && g.sweep ? `${Math.max(0, left)} s` : '',
         share,
         cash: g.cash > 0 ? euro(g.cash) : '',
         actions: actions(g).filter((a) => a.id !== 'panL' && a.id !== 'panR' && a.id !== 'rabbit'),
