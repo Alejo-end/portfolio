@@ -9,6 +9,11 @@ import { Cursor } from "@/components/koivu/Cursor";
 import { SnakeButton } from "@/components/koivu/SnakeButton";
 import { siteUrl } from "@/lib/site";
 
+// Both Geist files are cut down to Latin, punctuation, arrows and shapes
+// (pyftsubset --unicodes="U+0020-007E,U+00A0-024F,U+02C6-02DD,U+0300-036F,
+// U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-215F,U+2190-21FF,U+2200-22FF,
+// U+25A0-25FF,U+FEFF,U+FFFD" --layout-features='*'), about 30 KB less to load
+// before the first paint. Greek and Cyrillic fall back to the system face.
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff2",
   variable: "--font-geist-sans",
