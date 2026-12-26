@@ -3144,7 +3144,11 @@ export function act(g: Game, id: ActionId) {
             if (g.player.queued !== null) {
                 g.player.queued = null
                 g.caption = say(['You step back from the door.', 'Changed your mind. You stay on.'])
-            } else g.caption = say(['You stay put.', 'You stay on. The doors can do what they like.'])
+                return
+            }
+            g.caption = say(['You stay put.', 'You stay on. The doors can do what they like.'])
+            // Nothing to wait for: the doors close once everyone is through them.
+            g.closeAt = Math.min(g.closeAt, Math.max(g.t + CHIME, BOARD + BOARD_WALK + 0.5))
             return
         case 'ink0':
         case 'ink1':
