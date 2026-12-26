@@ -18,8 +18,8 @@ export default function ProjectsPage() {
     const cards: ProjectCard[] = projects.map((project) => {
         const gallery = getGallery(project.alias)
         const images = gallery.filter((b) => isImagePath(b.pathname)).map((b) => b.url)
-        const cover = project.videos?.[0]?.poster ?? images[0] ?? gallery.find((b) => b.poster)?.poster
-        const video = project.videos?.[0]?.src ?? gallery.find((b) => isClip(b.pathname))?.url
+        const cover = project.preview?.poster ?? project.videos?.[0]?.poster ?? images[0] ?? gallery.find((b) => b.poster)?.poster
+        const video = project.preview?.src ?? project.videos?.[0]?.src ?? gallery.find((b) => isClip(b.pathname))?.url
         return {
             no: projectNo(project),
             alias: project.alias,
