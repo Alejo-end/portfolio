@@ -1650,9 +1650,9 @@ function insideCar(ctx: Ctx, g: Game, still: boolean, look: (typeof CABINS)[Tran
     }
     R(ctx, 0, 22, W, 1, shade(look.wallD, -0.1))
     // Hand straps off the rail, swaying as it goes, and swinging forward
-    // when it brakes into the next stop.
+    // when it brakes into the next stop. None in front of the ads.
     const braking = moving && g.t > g.segment - 1.6
-    for (const sx of [2, 3, 4, 6, 7, 8, 10]) {
+    for (const sx of [2, 4, 6, 8, 10]) {
         const x = slotX(sx)
         const sway = braking ? -2 : moving ? Math.round(Math.sin(time * 1.7 + sx)) : 0
         line(ctx, x, 23, x + sway, 29, '#8a857c')
