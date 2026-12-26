@@ -418,6 +418,7 @@ export type ActionId =
     | 'giveup'
     | 'stepoff'
     | 'again'
+    | 'board'
     | 'machine'
     | 'busk'
     | 'hit'
@@ -997,6 +998,8 @@ export function createGame(seed = Date.now()): Game {
 }
 
 const TITLE_CAPTION = 'Get to Rautatientori by 22:00. You have no ticket.'
+// The kinds of run, in the order of the rows on the departure board.
+const KINDS: Kind[] = ['night', 'easy', 'daily', 'rush', 'long', 'home']
 
 /** How long the disclaimer stays up, the first time anyone opens the game. */
 export const SPLASH = 4.2
@@ -3034,6 +3037,11 @@ export function act(g: Game, id: ActionId) {
             return begin(g, id)
         case 'again':
             return begin(g, g.kind)
+        case 'board':
+            // Back to the departure board, on the row you last took.
+            Object.assign(g, { clock: NIGHT.start, rush: false, easy: false, long: false, home: false, heat: 0, tip: '' })
+            g.menu = KINDS.indexOf(g.kind)
+            return enter(g, 'title', TITLE_CAPTION)
         case 'buy':
             return enter(g, 'buy', 'The app wants you to log in again.')
         case 'next':
@@ -3431,7 +3439,10 @@ export function actions(g: Game): Action[] {
         case 'cut':
             return [{ id: 'next', label: 'Skip', disabled: g.cut?.n === 0 && g.t < 0.4 }]
         case 'outro':
-            return [{ id: 'again', label: 'Ride again', disabled: g.t < 2.4 }]
+            return [
+                { id: 'again', label: 'Ride again', disabled: g.t < 2.4 },
+                { id: 'board', label: 'Other runs', disabled: g.t < 2.4 },
+            ]
         default:
             return []
     }
