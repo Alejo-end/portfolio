@@ -245,7 +245,12 @@ export function NoTicket({ top }: { top?: React.ReactNode }) {
                             <span className="flex min-w-0 gap-2 text-[#f2d25e]">
                                 <span className="truncate">{ui.where}</span>
                                 {/* Seconds to the next stop while they check: up here, so the box below keeps its size. */}
-                                {ui.countdown && <span className="shrink-0 tabular-nums">{ui.countdown}</span>}
+                                {/* Red, and on the beat, once they are two seats off. */}
+                                {ui.countdown && (
+                                    <span className={`shrink-0 tabular-nums ${ui.close ? 'animate-pulse text-[#ff6a5a] motion-reduce:animate-none' : ''}`}>
+                                        {ui.countdown}
+                                    </span>
+                                )}
                             </span>
                             <span aria-label={`Attention ${ui.heat} of 3`} className="flex shrink-0 items-center gap-1.5">
                                 {[0, 1, 2].map((i) => (

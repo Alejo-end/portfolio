@@ -681,6 +681,8 @@ export type Ui = {
     where: string
     heat: number
     countdown: string
+    // Someone checking is two seats or less from you.
+    close: boolean
     share: string
     cash: string
     actions: Action[]
@@ -3791,6 +3793,11 @@ export function uiOf(g: Game): Ui {
         where: choosing ? stops[0].name : riding ? `> ${stops[g.at + 1]?.name ?? ''}` : stops[Math.min(g.at, lastStop(g))].name,
         heat: g.heat,
         countdown: g.phase === 'ride' && g.sweep ? `${Math.max(0, left)} s` : '',
+        close:
+            g.phase === 'ride' &&
+            g.sweep &&
+            !g.player.cleared &&
+            g.crew.some((i) => i.aboard && i.active && !i.passed && Math.abs(i.x - g.player.x) <= 2),
         share,
         cash: g.cash > 0 ? euro(g.cash) : '',
         actions: actions(g).filter((a) => a.id !== 'panL' && a.id !== 'panR' && a.id !== 'rabbit'),
