@@ -4,15 +4,14 @@ export const projects: Project[] = [
   {
     title: "Afterhear",
     description:
-      "A pocket field recorder that keeps the past. It listens all the time into a memory of 25 seconds. A bird, a door, a tram bell: you hear it, then press KEEP, and the sound that already happened is saved to the card. Two mics in the side walls and no level to set. The case is soft white nylon. In development: the board and the case are designed and checked, the first board is next.",
+      "A pocket field recorder that keeps the past. It is always listening and holds the last 25 seconds. A bird, a door, a tram bell: you hear it, then press KEEP, and the sound that already happened is saved. Left alone, it keeps a sound diary of the place. A new idea, Day in a minute, turns one day of that diary into one minute of sound. A soft white case, a ring of purple light round the key, no screen. In development: the board and the case are drawn and checked, and the first build is next.",
     software: ["KiCad", "FreeCAD", "Arduino", "three.js"],
     alias: "afterhear",
     kind: "hardware",
     specs: [
-      { label: "memory", value: "25 s of the past · stereo · 48 kHz · RAM only" },
-      { label: "files", value: "WAV · 32 bit float · one per take" },
-      { label: "mics", value: "2 × MEMS in the side walls, 78 mm apart" },
-      { label: "mcu", value: "XIAO ESP32-S3 Plus · 8 MB PSRAM" },
+      { label: "memory", value: "the last 25 seconds, in stereo" },
+      { label: "takes", value: "one sound file each, ready to use" },
+      { label: "light", value: "a purple ring round KEEP · no screen" },
       { label: "size", value: "80 × 80 × 27 mm · white nylon · strap slot · tripod thread" },
     ],
     videos: [
@@ -42,6 +41,20 @@ export const projects: Project[] = [
         ],
       },
     ],
+    audio: [
+      {
+        src: "/audio/afterhear-day-in-a-minute.mp3",
+        caption: "day in a minute, a made up day",
+        credits: [
+          [
+            { text: "Birdsong" },
+            { text: "Oona Räisänen", href: "https://commons.wikimedia.org/wiki/User:Mysid" },
+            { text: "Wikimedia Commons, public domain" },
+          ],
+          [{ text: "Wind, traffic, rain and crickets" }, { text: "generated" }, { text: "not a real recording" }],
+        ],
+      },
+    ],
     liveUrl: "https://alejo-end.github.io/afterhear-site/",
     year: 2026,
   },
@@ -66,17 +79,15 @@ export const projects: Project[] = [
   {
     title: "Reins",
     description:
-      "A gesture MIDI controller for a guitar. A distance sensor in a printed pickguard reads how high your hand is over the body and sends it as MIDI, by radio, to a small box on the floor. The box plays it out over USB and 5-pin DIN and adds its own sensor, an expression pedal and two footswitches. Open hardware: boards, case, pickguard and firmware.",
+      "Play the air over your guitar. A sensor in a printed pickguard reads how high your hand is over the body and turns it into MIDI, sent without a cable to a small box on the floor. The box plays it into your computer or your synths, and adds a second sensor, an expression pedal and two footswitches. I designed the boards, the case, the pickguard and the firmware. Now: the next box boards are being ordered, with new box firmware ready for them.",
     software: ["KiCad", "FreeCAD", "Arduino", "Python", "three.js"],
     alias: "reins",
     kind: "hardware",
     specs: [
-      { label: "guitar side", value: "VL53L1X ToF · 16 LED ring · OLED · encoder · LiPo · 2 Mustang slide switches" },
-      { label: "box", value: "8 × 8 ToF · USB MIDI · DIN out · EXP · FOOT · OLED · LED bar" },
-      { label: "box case", value: "92.5 × 100.9 × 29.2 mm, printed, takes a full step" },
-      { label: "link", value: "ESP-NOW, 2 to 4 ms" },
-      { label: "mcu", value: "2 × XIAO ESP32-S3" },
-      { label: "build", value: "printed pickguard and case · boards assembled by JLCPCB" },
+      { label: "guitar", value: "hand sensor · ring of light · small screen · knob · battery" },
+      { label: "box", value: "second hand sensor · USB and DIN MIDI · pedal · two footswitches" },
+      { label: "link", value: "wireless, no cable to the guitar" },
+      { label: "build", value: "printed pickguard and case, takes a full step" },
     ],
     videos: [{ src: "/videos/reins-guitar.mp4", poster: "/videos/reins-guitar-poster.jpg", caption: "guitar side, first version" }],
     videosAt: "end",
@@ -86,13 +97,8 @@ export const projects: Project[] = [
       alias: "midiguitar",
       year: 2026,
       description:
-        "A Squier Mustang that sends MIDI. A distance sensor turns hand height into CC and pitch bend, sent wirelessly to a receiver board. Routed body, milled boards. Aalto Fab Lab final project.",
-      specs: [
-        { label: "sensor", value: "VL53L1X ToF" },
-        { label: "mcu", value: "XIAO ESP32-S3" },
-        { label: "link", value: "ESP-NOW" },
-        { label: "output", value: "CC · pitch bend" },
-      ],
+        "A Squier Mustang that sends MIDI. Hand height turns into CC and pitch bend, sent wirelessly to a receiver. Routed body, milled boards. Aalto Fab Lab final project.",
+      specs: [{ label: "output", value: "CC · pitch bend" }],
       materials: ["Squier Mustang", "copper-clad board"],
       software: ["KiCad", "Arduino"],
       githubUrl: "https://github.com/Alejo-end/midiguitar",
@@ -149,17 +155,15 @@ export const projects: Project[] = [
   {
     title: "H2H",
     description:
-      "USB MIDI between two computers, both ways, no drivers. TRS MIDI in and out, type A or B. SysEx passes in one piece. One cable powers both sides. With only a charger, MIDI IN plays MIDI OUT. A panic button stops every note. Bare copper art under a thin OSP coat: each unit ages its own way. Built and tested, in a printed frame you can print yourself. Firmware updates and a test of every port run in the browser. A few spares: ask on GitHub.",
+      "USB MIDI between two computers, both ways, no drivers, with a MIDI in and a MIDI out. One cable powers both sides. A panic button stops every note. Bare copper art under a thin coat: each unit ages its own way. Built and tested, in a frame you can print yourself. Updates and a test of every port run in the browser. A few spares: ask on GitHub.",
     materials: ["black FR-4", "OSP copper", "printed PLA frame", "hardwood", "M2 spacers"],
     software: ["KiCad", "FreeCAD", "Python", "Arduino", "TinyUSB"],
     alias: "h2h",
     kind: "hardware",
     specs: [
       { label: "ports", value: "2 × USB-C MIDI · TRS in · TRS out" },
-      { label: "mcu", value: "2 × XIAO RP2040" },
       { label: "case", value: "70.2 × 49.4 × 13.4 mm, PCB plates in a printed frame" },
       { label: "alt case", value: "62.4 × 47.3 × 10.4 mm, hardwood, PCB lid" },
-      { label: "board", value: "2 layers, assembled by JLCPCB" },
       { label: "update", value: "in Chrome or Edge, no program to install" },
       { label: "batch", value: "20, numbered" },
     ],
@@ -168,12 +172,7 @@ export const projects: Project[] = [
       alias: "midihost",
       year: 2026,
       description:
-        "Rev 1. Two XIAOs linked by UART, milled on the Fab Lab's SRM-20, printed case. In daily use between my norns and Ableton.",
-      specs: [
-        { label: "mcu", value: "2 × XIAO RP2040" },
-        { label: "link", value: "UART" },
-        { label: "board", value: "milled on a Roland SRM-20" },
-      ],
+        "Rev 1. Board milled at the Fab Lab, printed case. In daily use between my norns and Ableton.",
       materials: ["copper-clad board", "3D-printed case"],
       software: ["KiCad", "FreeCAD", "Arduino", "TinyUSB"],
       githubUrl: "https://digital-fabrication-1baba0.gitlab.io/media/files/Midi2host.zip",
