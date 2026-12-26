@@ -182,6 +182,9 @@ const NEEDS: Record<Hazard, Move> = {
     door: 'brake',
     light: 'brake',
 }
+/** The button that gets you past a hazard: hop, which on a scooter is a swerve, bell or brake. */
+export const moveFor = (g: Game, kind: Hazard) =>
+    NEEDS[kind] === 'hop' ? (g.scooter ? 'Swerve' : 'Hop') : NEEDS[kind] === 'ring' ? 'Bell' : 'Brake'
 // How long before you reach something each move still works, in seconds.
 const REACH: Record<Move, number> = { hop: 0.45, ring: 1.4, brake: 0.9, throttle: 0 }
 // What turns up on each leg. Every leg ends at a traffic light.
@@ -2392,7 +2395,8 @@ function makeBike(g: Game): Bike {
         const from = end
         end += BIKE_LEGS[leg]
         legs.push(end)
-        for (let d = from + 1.8; d < end - 1.6; d += gap + g.rand() * 0.8) {
+        // The first leg gives you a moment to get going first.
+        for (let d = from + (leg ? 1.8 : 3.2); d < end - 1.6; d += gap + g.rand() * 0.8) {
             obstacles.push(hazard(g, g.rush && g.rand() < 0.3 ? 'walker' : pick(g, HAZARDS[leg]), d))
         }
         obstacles.push(hazard(g, 'light', end - 0.5))

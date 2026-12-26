@@ -57,6 +57,7 @@ import {
     TOPPINGS,
     FALL,
     LANE_SPEED,
+    moveFor,
     THROTTLE,
     parkLeg,
     LINES,
@@ -2829,6 +2830,18 @@ function obstacle(ctx: Ctx, g: Game, o: Obstacle, s: number) {
     }
 }
 
+// Just over the top of each thing in the lane, for its move's tag.
+const TAG_Y: Record<Obstacle['kind'], number> = { tracks: 108, scooter: 113, puddle: 118, walker: 98, gull: 104, door: 89, light: 66 }
+
+// A small dark tag with a move on it, pointing down at what it is for.
+function moveTag(ctx: Ctx, x: number, y: number, text: string) {
+    const w = textWidth(text) + 6
+    const left = Math.max(2, Math.min(W - w - 2, Math.round(x - w / 2)))
+    R(ctx, left, y - 10, w, 9, 'rgba(10, 13, 24, 0.85)')
+    R(ctx, Math.round(x), y - 1, 1, 2, C.yellowL)
+    drawText(ctx, text, left + 3, y - 8, C.yellowL)
+}
+
 function bikeScene(ctx: Ctx, g: Game, still: boolean) {
     const bike = g.bike
     if (!bike) return
@@ -2925,6 +2938,14 @@ function bikeScene(ctx: Ctx, g: Game, still: boolean) {
         }
 
     for (const o of bike.obstacles) obstacle(ctx, g, o, bike.s)
+    // The first of each kind of thing in the lane says which button gets you past it.
+    const seen = new Set<string>()
+    for (const o of bike.obstacles) {
+        if (seen.has(o.kind) || (o.kind === 'light' && !o.red)) continue
+        seen.add(o.kind)
+        const x = laneX(o.d, bike.s)
+        if (!o.done && x > RIDER_X + 6 && x < W - 8) moveTag(ctx, x, TAG_Y[o.kind], moveFor(g, o.kind))
+    }
 
     if (time - bike.downAt < DOWN) {
         fallen(ctx, RIDER_X, LANE, you(g), time, g.scooter)
