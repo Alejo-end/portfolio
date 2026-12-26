@@ -32,6 +32,9 @@ export interface CreditPart {
 export interface ProjectVideo {
   src: string;
   poster?: string;
+  /** The poster's pixel size, filled in by the page from lib/media, so the clip holds its place before the poster loads. */
+  width?: number;
+  height?: number;
   caption?: string;
   /** Lines under the caption, each made of parts joined with a middle dot. */
   credits?: CreditPart[][];

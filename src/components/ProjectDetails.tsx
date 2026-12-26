@@ -63,7 +63,7 @@ const posterUrl = (poster?: string) =>
 
 // Hero clips only play while on screen, and never on their own under reduced
 // motion: the poster stands in and the controls start it.
-function HeroVideo({ src, poster }: { src: string; poster?: string }) {
+function HeroVideo({ src, poster, width, height }: { src: string; poster?: string; width?: number; height?: number }) {
   const ref = useRef<HTMLVideoElement>(null)
 
   useEffect(() => {
@@ -86,6 +86,9 @@ function HeroVideo({ src, poster }: { src: string; poster?: string }) {
       ref={ref}
       src={src}
       poster={posterUrl(poster)}
+      // The poster's size holds the clip's shape until the poster arrives.
+      width={width}
+      height={height}
       loop
       muted
       playsInline
@@ -420,7 +423,7 @@ export function ProjectDetails({ project, no, gallery = [], prototypeGallery = [
             {videos.map((video, i) => (
               <Figure key={video.src} index={i + 1} caption={video.caption} credits={video.credits}>
                 <div className="overflow-hidden bg-secondary">
-                  <HeroVideo src={video.src} poster={video.poster} />
+                  <HeroVideo src={video.src} poster={video.poster} width={video.width} height={video.height} />
                 </div>
               </Figure>
             ))}

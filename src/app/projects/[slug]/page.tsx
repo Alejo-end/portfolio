@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { projects, getProjectByAlias, projectNo } from '@/data/projects'
-import { getGallery, isImagePath } from '@/lib/media'
+import { getGallery, isImagePath, sizeOf } from '@/lib/media'
 import { ProjectDetails } from '@/components/ProjectDetails'
 import { Pager } from '@/components/koivu/Pager'
 import { PageTop } from '@/components/koivu/Spines'
@@ -47,11 +47,12 @@ export default async function ProjectPage({ params }: PageProps<'/projects/[slug
     const i = projects.indexOf(project)
     const prev = projects[(i - 1 + projects.length) % projects.length]
     const next = projects[(i + 1) % projects.length]
+    const videos = project.videos?.map((video) => ({ ...video, ...sizeOf(video.poster) }))
     return (
         <main className="page">
             <PageTop>
                 <div className="space-y-12">
-                    <ProjectDetails project={project} no={projectNo(project)} gallery={gallery} prototypeGallery={prototypeGallery} />
+                    <ProjectDetails project={{ ...project, videos }} no={projectNo(project)} gallery={gallery} prototypeGallery={prototypeGallery} />
                     <Pager
                         prev={{ href: `/projects/${prev.alias}`, title: prev.title }}
                         index={{ href: '/projects', title: 'all projects' }}
