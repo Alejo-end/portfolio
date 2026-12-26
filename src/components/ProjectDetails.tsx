@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react"
-import Image from "next/image"
+import Image, { getImageProps } from "next/image"
 import { Button } from "@/components/ui/button"
 import { X, ChevronLeft, ChevronRight, Share2, Check, CodeIcon, VideoIcon, BookOpen, Download } from "lucide-react"
 import { LinkButton } from "@/components/LinkButton"
@@ -55,9 +55,15 @@ const mediaName = (file: GalleryFile) => {
     .trim()
 }
 
+// A poster goes through the image optimizer like every other picture, so a
+// phone gets AVIF or WebP rather than the full JPEG. The optimizer never
+// enlarges, so asking wide returns the poster at its own size.
+const posterUrl = (poster?: string) =>
+  poster && getImageProps({ src: poster, alt: "", width: 1920, height: 1080, quality: 85 }).props.src
+
 // Hero clips only play while on screen, and never on their own under reduced
 // motion: the poster stands in and the controls start it.
-function HeroVideo({ src, poster }: { src: string; poster?: string }) {
+function HeroVideo({ src, poster, width, height }: { src: string; poster?: string; width?: number; height?: number }) {
   const ref = useRef<HTMLVideoElement>(null)
 
   useEffect(() => {
@@ -79,7 +85,10 @@ function HeroVideo({ src, poster }: { src: string; poster?: string }) {
     <video
       ref={ref}
       src={src}
-      poster={poster}
+      poster={posterUrl(poster)}
+      // The poster's size holds the clip's shape until the poster arrives.
+      width={width}
+      height={height}
       loop
       muted
       playsInline
@@ -191,6 +200,8 @@ export function ProjectDetails({ project, no, gallery = [], prototypeGallery = [
               key={file.url}
               type="button"
               onClick={() => openCarousel(index)}
+              // Only read on a phone, where the mood board's columns dissolve.
+              style={{ order: i + 1 }}
               aria-label={`Open ${name || "media"}${sound ? ", with sound" : ""} (${index + 1} of ${media.length})`}
               className="relative block w-full break-inside-avoid mb-4 overflow-hidden cursor-pointer transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
@@ -261,10 +272,13 @@ export function ProjectDetails({ project, no, gallery = [], prototypeGallery = [
       const shape = file.width && file.height ? file.width / file.height : ratios[file.poster ?? file.url]
       shortest.height += 1 / (shape ?? 1)
     })
+    // The server cannot know the screen, so it sends four columns. On a phone
+    // the columns dissolve and `order` puts the tiles back in file order,
+    // which is exactly the one column drawn after load: nothing jumps.
     return (
-      <div className="flex items-start gap-4">
+      <div className="flex items-start gap-4 max-sm:flex-col max-sm:items-stretch max-sm:gap-0">
         {stacks.map((stack, c) => (
-          <div key={c} className="flex min-w-0 flex-1 flex-col">
+          <div key={c} className="flex min-w-0 flex-1 flex-col max-sm:contents">
             {c === 0 && codeBoxes}
             {stack.items.map((i) => renderTile(files[i], i))}
           </div>
@@ -409,7 +423,7 @@ export function ProjectDetails({ project, no, gallery = [], prototypeGallery = [
             {videos.map((video, i) => (
               <Figure key={video.src} index={i + 1} caption={video.caption} credits={video.credits}>
                 <div className="overflow-hidden bg-secondary">
-                  <HeroVideo src={video.src} poster={video.poster} />
+                  <HeroVideo src={video.src} poster={video.poster} width={video.width} height={video.height} />
                 </div>
               </Figure>
             ))}
