@@ -311,12 +311,12 @@ export function NoTicket({ top }: { top?: React.ReactNode }) {
                                             // button, or its size and position win over sr-only.
                                             ui.phase === 'splash'
                                                 ? 'sr-only'
-                                                : `relative flex h-12 items-center justify-between gap-3 border-2 px-4 text-[13px] uppercase transition-colors disabled:opacity-40 sm:min-w-[7rem] sm:gap-4 sm:text-[14px] ${
+                                                : `relative flex h-12 items-center justify-between gap-3 border-2 px-4 text-[13px] uppercase transition-colors enabled:active:opacity-70 disabled:opacity-40 sm:min-w-[7rem] sm:gap-4 sm:text-[14px] ${
                                                       ui.phase === 'title' ? 'sm:sr-only' : ''
                                                   } ${
                                                       i === 0
-                                                          ? 'col-span-2 border-foreground bg-foreground text-background enabled:hover:opacity-85'
-                                                          : 'border-white/30 enabled:hover:border-foreground enabled:hover:bg-white/10'
+                                                          ? 'col-span-2 border-foreground bg-foreground text-background [@media(hover:hover)]:enabled:hover:opacity-85'
+                                                          : 'border-white/30 [@media(hover:hover)]:enabled:hover:border-foreground [@media(hover:hover)]:enabled:hover:bg-white/10'
                                                   }`
                                         }
                                     >
@@ -353,7 +353,7 @@ export function NoTicket({ top }: { top?: React.ReactNode }) {
                                             () => {}
                                         )
                                     }}
-                                    className="flex h-12 items-center justify-center border-2 border-white/30 px-4 text-[13px] uppercase transition-colors hover:border-foreground hover:bg-white/10 sm:text-[14px]"
+                                    className="flex h-12 items-center justify-center border-2 border-white/30 px-4 text-[13px] uppercase transition-colors [@media(hover:hover)]:hover:border-foreground [@media(hover:hover)]:hover:bg-white/10 sm:text-[14px]"
                                 >
                                     {copied ? 'Copied' : 'Copy result'}
                                 </button>
@@ -365,7 +365,7 @@ export function NoTicket({ top }: { top?: React.ReactNode }) {
                                     setMuted(!muted)
                                 }}
                                 aria-pressed={muted}
-                                className="h-12 px-2 text-[11px] uppercase text-muted-foreground hover:text-foreground sm:ml-auto"
+                                className="h-12 px-2 text-[11px] uppercase text-muted-foreground [@media(hover:hover)]:hover:text-foreground sm:ml-auto"
                             >
                                 {muted ? 'sound off' : 'sound on'}
                             </button>
