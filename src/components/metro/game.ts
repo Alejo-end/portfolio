@@ -488,6 +488,7 @@ export type ActionId =
     | 'breathe'
     | 'stay'
     | 'showink'
+    | 'wave'
 // `key` is a letter that does this action on a keyboard, in place of a
 // number; `note` is a word or two shown beside the label, like its cost.
 export type Action = { id: ActionId; label: string; disabled?: boolean; key?: string; note?: string }
@@ -608,6 +609,8 @@ export type Game = {
     closeAt: number
     chimed: boolean
     bounced: boolean
+    // You let this one go from the platform, to wait for the next.
+    waved: boolean
     spotted: boolean
     checker: number | null
     checkFrom: 'ride' | 'exit' | 'driver'
@@ -982,6 +985,7 @@ export function createGame(seed = Date.now()): Game {
         closeAt: 0,
         chimed: false,
         bounced: false,
+        waved: false,
         spotted: false,
         checker: null,
         checkFrom: 'ride',
@@ -1824,6 +1828,7 @@ function toDoors(g: Game, caption: string) {
     g.chimed = false
     g.spotted = false
     g.bounced = false
+    g.waved = false
     enter(g, 'doors', caption)
 }
 
@@ -1934,9 +1939,25 @@ function depart(g: Game) {
     }
     if (g.at === lastStop(g) || g.spotted) return toExit(g)
     const { vehicle, waitMin } = line(g)
+    const caption = g.waved ? wavedOff(g) : `Next ${vehicle} in ${waitMin} min.`
     g.clock += waitMin
     g.crew = []
-    toPlatform(g, `Next ${vehicle} in ${waitMin} min.`)
+    toPlatform(g, caption)
+}
+
+// As the one you let go pulls out, you see whether it was worth the wait.
+function wavedOff(g: Game) {
+    const { vehicle, waitMin } = line(g)
+    const plain = g.crew.find((i) => i.aboard && i.plain)
+    if (plain) {
+        g.flags.push('waved')
+        return `It pulls out. In the window, the ${plain.look.tag} stands up with a reader. Next ${vehicle} in ${waitMin} min.`
+    }
+    if (g.crew.some((i) => i.aboard)) {
+        g.flags.push('waved')
+        return `It pulls out with the vests on board. Next ${vehicle} in ${waitMin} min.`
+    }
+    return say([`It pulls out. Nobody on it checked anything. ${waitMin} minutes, for nothing.`, `It pulls out, empty of vests. Next ${vehicle} in ${waitMin} min.`])
 }
 
 function startRide(g: Game) {
@@ -3144,6 +3165,11 @@ export function act(g: Game, id: ActionId) {
         case 'sauna':
         case 'tattoo':
             return visit(g, id)
+        case 'wave':
+            g.waved = true
+            g.closeAt = Math.min(g.closeAt, Math.max(g.t + CHIME, BOARD + BOARD_WALK + 0.5))
+            g.caption = say([`You let this ${line(g).vehicle} go.`, `Not this one. You stand back from the ${line(g).vehicle}.`])
+            return
         case 'stay':
             if (g.phase !== 'doors') return
             if (!g.aboard) {
@@ -3390,13 +3416,17 @@ export function actions(g: Game): Action[] {
                     { id: 'stay', label: 'Way out' },
                     { id: 'jump', label: 'Back in', disabled },
                 ]
+            // What the chat says about this one may be reason enough to wait for the next.
+            const wave: Action[] =
+                g.waved || g.spotted || disabled ? [] : [{ id: 'wave', label: 'Let it go', note: `${line(g).waitMin} min` }]
             if (g.mode === 'bus') {
                 return [
                     { id: 'front', label: 'Front door', disabled },
                     { id: 'jump', label: 'Middle door', disabled },
+                    ...wave,
                 ]
             }
-            return [{ id: 'jump', label: 'Jump in', disabled }]
+            return [{ id: 'jump', label: 'Jump in', disabled }, ...wave]
         }
         case 'ride':
             // Nobody checking: walk the car, talk to people. Skipping is a choice.

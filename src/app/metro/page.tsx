@@ -14,6 +14,7 @@ const notes: Spec[] = [
     { label: 'vests', value: 'navy jacket, light band, reader in hand' },
     { label: 'plain clothes', value: 'in pairs, no phone, lanyard at the collar' },
     { label: 'bus driver', value: 'checks the front door, cannot fine' },
+    { label: 'let it go', value: 'the chat says green coat on this tram? Wait for the next one. It costs its minutes, and the chat is not always right' },
     { label: 'penalty fare', value: '100 €' },
     { label: 'real ticket', value: `${euro(PRICE)} in the app, after a login` },
     { label: 'busking', value: 'keys 1 2 3 on the line, coins pay for a ticket' },
