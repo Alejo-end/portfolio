@@ -4,7 +4,7 @@ import nextTypescript from "eslint-config-next/typescript";
 
 // `next lint` used to skip build output for us; `eslint .` does not.
 export default defineConfig([
-  globalIgnores([".next/**", "out/**", "next-env.d.ts"]),
+  globalIgnores([".next/**", "out/**", "next-env.d.ts", "tools/previews/**"]),
   {
     extends: [...nextCoreWebVitals, ...nextTypescript],
   },
