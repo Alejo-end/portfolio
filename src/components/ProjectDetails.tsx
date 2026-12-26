@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react"
-import Image from "next/image"
+import Image, { getImageProps } from "next/image"
 import { Button } from "@/components/ui/button"
 import { X, ChevronLeft, ChevronRight, Share2, Check, CodeIcon, VideoIcon, BookOpen, Download } from "lucide-react"
 import { LinkButton } from "@/components/LinkButton"
@@ -55,6 +55,12 @@ const mediaName = (file: GalleryFile) => {
     .trim()
 }
 
+// A poster goes through the image optimizer like every other picture, so a
+// phone gets AVIF or WebP rather than the full JPEG. The optimizer never
+// enlarges, so asking wide returns the poster at its own size.
+const posterUrl = (poster?: string) =>
+  poster && getImageProps({ src: poster, alt: "", width: 1920, height: 1080, quality: 85 }).props.src
+
 // Hero clips only play while on screen, and never on their own under reduced
 // motion: the poster stands in and the controls start it.
 function HeroVideo({ src, poster }: { src: string; poster?: string }) {
@@ -79,7 +85,7 @@ function HeroVideo({ src, poster }: { src: string; poster?: string }) {
     <video
       ref={ref}
       src={src}
-      poster={poster}
+      poster={posterUrl(poster)}
       loop
       muted
       playsInline
