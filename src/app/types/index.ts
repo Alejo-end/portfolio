@@ -37,6 +37,13 @@ export interface ProjectVideo {
   credits?: CreditPart[][];
 }
 
+/** A sound to listen to on a project's page, with a player. */
+export interface ProjectAudio {
+  src: string;
+  caption?: string;
+  credits?: CreditPart[][];
+}
+
 /** One "label ..... value" line on a spec sheet. */
 export interface Spec {
   label: string;
@@ -80,6 +87,8 @@ export interface Project {
   videos?: ProjectVideo[];
   /** 'end' moves the videos to the bottom of the page, after the gallery and the prototype. */
   videosAt?: "top" | "end";
+  /** Sounds, shown after the videos. Nothing loads until play is pressed. */
+  audio?: ProjectAudio[];
   githubUrl?: string;
   liveUrl?: string;
   /** A file to download, such as a packaged device. */

@@ -399,15 +399,25 @@ export function ProjectDetails({ project, no, gallery = [], prototypeGallery = [
 
   const renderVideos = () => {
     const videos = project.videos ?? []
-    if (videos.length === 0) return null
+    const audio = project.audio ?? []
+    if (videos.length === 0 && audio.length === 0) return null
 
     return (
-      <div className={videos.length > 1 || project.videosAt === "end" ? "grid gap-4 md:grid-cols-2" : undefined}>
-        {videos.map((video, i) => (
-          <Figure key={video.src} index={i + 1} caption={video.caption} credits={video.credits}>
-            <div className="overflow-hidden bg-secondary">
-              <HeroVideo src={video.src} poster={video.poster} />
-            </div>
+      <div className="space-y-10">
+        {videos.length > 0 && (
+          <div className={videos.length > 1 || project.videosAt === "end" ? "grid gap-4 md:grid-cols-2" : undefined}>
+            {videos.map((video, i) => (
+              <Figure key={video.src} index={i + 1} caption={video.caption} credits={video.credits}>
+                <div className="overflow-hidden bg-secondary">
+                  <HeroVideo src={video.src} poster={video.poster} />
+                </div>
+              </Figure>
+            ))}
+          </div>
+        )}
+        {audio.map((sound, i) => (
+          <Figure key={sound.src} index={videos.length + i + 1} caption={sound.caption} credits={sound.credits}>
+            <audio src={sound.src} controls preload="none" className="w-full max-w-xl" />
           </Figure>
         ))}
       </div>
