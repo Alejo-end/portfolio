@@ -7,6 +7,7 @@ export const projects: Project[] = [
       "A pocket field recorder that keeps the past. It is always listening and holds the last 25 seconds. A bird, a door, a tram bell: you hear it, then press KEEP, and the sound that already happened is saved. Left alone, it keeps a sound diary of the place. A new idea, Day in a minute, turns one day of that diary into one minute of sound. A soft white case, a ring of purple light round the key, no screen. In development: the board and the case are drawn and checked, and the first build is next.",
     software: ["KiCad", "FreeCAD", "Arduino", "three.js"],
     alias: "afterhear",
+    preview: { src: "/videos/afterhear-preview.mp4", small: "/videos/afterhear-preview-small.mp4", poster: "/videos/afterhear-preview.jpg" },
     kind: "hardware",
     specs: [
       { label: "memory", value: "the last 25 seconds, in stereo" },
@@ -64,6 +65,7 @@ export const projects: Project[] = [
       "A spectral processor for a field recording, played from a MIDI keyboard. Play soft and the sound stays calm, play harder and it gets restless, then chaotic, moving around the room as it goes. Midterm for Programming in Max 1 at Sibelius Academy. The patch will be published soon.",
     software: ["Max 9", "Bitwig"],
     alias: "stray",
+    preview: { src: "/videos/stray-preview.mp4", small: "/videos/stray-preview-small.mp4", poster: "/videos/stray-preview.jpg" },
     kind: "sound",
     galleryLayout: "grid",
     specs: [
@@ -82,6 +84,7 @@ export const projects: Project[] = [
       "Play the air over your guitar. A sensor in a printed pickguard reads how high your hand is over the body and turns it into MIDI, sent without a cable to a small box on the floor. The box plays it into your computer or your synths, and adds a second sensor, an expression pedal and two footswitches. I designed the boards, the case, the pickguard and the firmware. Now: the next box boards are being ordered, with new box firmware ready for them.",
     software: ["KiCad", "FreeCAD", "Arduino", "Python", "three.js"],
     alias: "reins",
+    preview: { src: "/videos/reins-preview.mp4", small: "/videos/reins-preview-small.mp4", poster: "/videos/reins-preview.jpg" },
     kind: "hardware",
     specs: [
       { label: "guitar", value: "hand sensor · ring of light · small screen · knob · battery" },
@@ -115,6 +118,7 @@ export const projects: Project[] = [
     materials: ["norns"],
     software: ["Lua", "SuperCollider", "C++", "softcut"],
     alias: "four",
+    preview: { src: "/videos/four-preview.mp4", small: "/videos/four-preview-small.mp4", poster: "/videos/four-preview.jpg" },
     kind: "sound",
     icons: { icon: "/icons/four.svg", apple: "/icons/four-apple.png" },
     specs: [
@@ -159,6 +163,7 @@ export const projects: Project[] = [
     materials: ["black FR-4", "OSP copper", "printed PLA frame", "hardwood", "M2 spacers"],
     software: ["KiCad", "FreeCAD", "Python", "Arduino", "TinyUSB"],
     alias: "h2h",
+    preview: { src: "/videos/h2h-preview.mp4", small: "/videos/h2h-preview-small.mp4", poster: "/videos/h2h-preview.jpg" },
     kind: "hardware",
     specs: [
       { label: "ports", value: "2 × USB-C MIDI · TRS in · TRS out" },
@@ -204,6 +209,7 @@ export const projects: Project[] = [
       { label: "sha-256", value: "3a7de8d866383e04d7b6bd4c55b8513583f1e130aa369051953d0eab958e8637" },
     ],
     alias: "weather",
+    preview: { src: "/videos/weather-preview.mp4", small: "/videos/weather-preview-small.mp4", poster: "/videos/weather-preview.jpg" },
     kind: "sound",
     downloadUrl: "/downloads/sounds_of_the_weather_turning_v2.0.zip",
     prototype: {

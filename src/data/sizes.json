@@ -165,9 +165,15 @@
   "/media/weather1/02-in-live.png": [3024,1902],
   "/media/weather1/03-patch.png": [3024,1900],
   "/videos/afterhear-demo-poster.jpg": [1280,720],
+  "/videos/afterhear-preview.jpg": [720,540],
   "/videos/aig.png": [1920,941],
+  "/videos/four-preview.jpg": [1080,540],
+  "/videos/h2h-preview.jpg": [540,540],
   "/videos/merkadoo.png": [772,511],
   "/videos/mvision-poster.webp": [880,496],
   "/videos/reins-guitar-poster.jpg": [1280,1152],
-  "/videos/stp-poster.webp": [880,454]
+  "/videos/reins-preview.jpg": [540,540],
+  "/videos/stp-poster.webp": [880,454],
+  "/videos/stray-preview.jpg": [1080,540],
+  "/videos/weather-preview.jpg": [540,540]
 }

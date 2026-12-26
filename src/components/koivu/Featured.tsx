@@ -17,9 +17,10 @@ export interface FeaturedItem {
     description: string
     // Under the overview: skills, materials, anything set as spec lines.
     aside?: ReactNode
-    // A picture, or a clip's first frame with the clip itself in `video`, and
-    // its pixel size, which holds its place in the strip before it loads.
-    media: { src: string; video?: string; width?: number; height?: number }[]
+    // A picture, or a clip's first frame with the clip itself in `video` (and
+    // a smaller copy for phones in `small`), and its pixel size, which holds
+    // its place in the strip before it loads.
+    media: { src: string; video?: string; small?: string; width?: number; height?: number }[]
 }
 
 // The strip sets a picture's height (56vw, 34vw from sm, 20vw from lg up to
@@ -102,11 +103,20 @@ function Row({ item, lead }: { item: FeaturedItem; lead: boolean }) {
         return () => cancelAnimationFrame(frame)
     }, [awake])
 
+    // With reduced motion the clips stay hidden and never load: the first frame
+    // stands in. Safari can refuse a play() in the first seconds after load, as
+    // the first row's on a phone, so a refused clip tries again each second.
     useEffect(() => {
-        strip.current?.querySelectorAll('video').forEach((v) => {
-            if (awake) void v.play().catch(() => {})
-            else v.pause()
-        })
+        const videos = [...(strip.current?.querySelectorAll('video') ?? [])]
+        if (!awake || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            videos.forEach((v) => v.pause())
+            return
+        }
+        const retries: number[] = []
+        const play = (v: HTMLVideoElement, tries: number) =>
+            void v.play().catch(() => tries > 0 && retries.push(window.setTimeout(() => play(v, tries - 1), 1000)))
+        videos.forEach((v) => play(v, 10))
+        return () => retries.forEach(clearTimeout)
     }, [awake])
 
     return (
@@ -172,14 +182,17 @@ function Row({ item, lead }: { item: FeaturedItem; lead: boolean }) {
                             <>
                                 {/* The first frame holds the shape; the clip plays over it. */}
                                 <video
-                                    src={m.video}
                                     muted
                                     loop
                                     playsInline
                                     preload="none"
-                                    className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${awake ? 'opacity-100' : 'opacity-0'}`}
-                                />
-                                <span className="absolute left-1.5 top-1.5 bg-background px-1 font-mono text-[10px]">{awake ? 'playing' : 'video'}</span>
+                                    className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 motion-reduce:hidden ${awake ? 'opacity-100' : 'opacity-0'}`}
+                                >
+                                    {/* The browser takes the first source that fits: a phone the small copy. */}
+                                    {m.small && <source src={m.small} media="(max-width: 639px)" type="video/mp4" />}
+                                    <source src={m.video} type="video/mp4" />
+                                </video>
+                                <span className="absolute left-1.5 top-1.5 bg-background px-1 font-mono text-[10px] motion-reduce:hidden">{awake ? 'playing' : 'video'}</span>
                             </>
                         )}
                     </Link>

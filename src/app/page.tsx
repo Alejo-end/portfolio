@@ -42,9 +42,15 @@ export default function Home() {
         const project = projects.find((p) => p.alias === alias);
         if (!project) continue;
         const gallery = getGallery(project.alias);
+        // A project's preview loop stands in for its longer clips here.
+        const { preview } = project;
         const media = [
-            ...(project.videos ?? []).flatMap((v) => (v.poster ? [{ src: v.poster, video: v.src }] : [])),
-            ...gallery.flatMap((b) => (isImagePath(b.pathname) ? [{ src: b.url }] : b.poster ? [{ src: b.poster, video: b.url }] : [])),
+            ...(preview
+                ? [{ src: preview.poster, video: preview.src, small: preview.small }]
+                : (project.videos ?? []).flatMap((v) => (v.poster ? [{ src: v.poster, video: v.src }] : []))),
+            ...gallery.flatMap((b) =>
+                isImagePath(b.pathname) ? [{ src: b.url }] : !preview && b.poster ? [{ src: b.poster, video: b.url }] : []
+            ),
         ]
             .slice(0, 10)
             .map((m) => ({ ...m, ...sizeOf(m.src) }));
