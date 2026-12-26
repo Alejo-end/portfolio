@@ -103,7 +103,16 @@ export function NoTicket({ top }: { top?: React.ReactNode }) {
         let hinted = new Set<string>()
         let hintPhase = ''
         let hintAt = -HINT
+        // Scrolled away to the notes, the night waits: no steps, no drawing.
+        let inView = true
+        const watch = new IntersectionObserver(([e]) => (inView = e.isIntersecting))
+        if (canvas.current) watch.observe(canvas.current)
         const loop = (now: number) => {
+            frame = requestAnimationFrame(loop)
+            if (!inView) {
+                last = now
+                return
+            }
             const g = game.current
             step(g, Math.min(0.1, (now - last) / 1000))
             last = now
@@ -145,10 +154,12 @@ export function NoTicket({ top }: { top?: React.ReactNode }) {
                 shown = next
                 setUi(next)
             }
-            frame = requestAnimationFrame(loop)
         }
         frame = requestAnimationFrame(loop)
-        return () => cancelAnimationFrame(frame)
+        return () => {
+            cancelAnimationFrame(frame)
+            watch.disconnect()
+        }
     }, [])
 
     // Audio may only start inside a tap or key press, so every input unlocks it.
