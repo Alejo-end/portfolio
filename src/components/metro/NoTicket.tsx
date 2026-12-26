@@ -93,7 +93,9 @@ export function NoTicket({ top }: { top?: React.ReactNode }) {
         let last = performance.now()
         let frame = 0
         let ticks = 0
-        let shown = uiOf(game.current)
+        // Unknown until the first frame: the disclaimer may have taken the
+        // title's place since the screen was first drawn.
+        let shown: Ui | null = null
         // Runs can end inside step() or inside a key press, so compare frame to frame.
         let seen = game.current.phase
         const touch = window.matchMedia('(pointer: coarse)').matches
@@ -139,7 +141,7 @@ export function NoTicket({ top }: { top?: React.ReactNode }) {
             // Every frame, without a render: the doors wait for nobody.
             if (hurry.current) hurry.current.style.transform = `scaleX(${doorsLeft(g) ?? 0})`
             const next = uiOf(g)
-            if (!sameUi(next, shown)) {
+            if (!shown || !sameUi(next, shown)) {
                 shown = next
                 setUi(next)
             }
@@ -302,16 +304,21 @@ export function NoTicket({ top }: { top?: React.ReactNode }) {
                                         type="button"
                                         disabled={a.disabled}
                                         onClick={() => press(a.id)}
-                                        className={`relative flex h-12 items-center justify-between gap-3 border-2 px-4 text-[13px] uppercase transition-colors disabled:opacity-40 sm:min-w-[7rem] sm:gap-4 sm:text-[14px] ${
+                                        className={
                                             // The disclaimer and, on bigger screens, the title menu are drawn in the
                                             // picture; the buttons stay for screen readers. On a phone the menu rows
-                                            // are too small to tap, so the buttons show.
-                                            ui.phase === 'splash' ? 'sr-only' : ui.phase === 'title' ? 'sm:sr-only' : ''
-                                        } ${
-                                            i === 0
-                                                ? 'col-span-2 border-foreground bg-foreground text-background enabled:hover:opacity-85'
-                                                : 'border-white/30 enabled:hover:border-foreground enabled:hover:bg-white/10'
-                                        }`}
+                                            // are too small to tap, so the buttons show. Nothing else on a hidden
+                                            // button, or its size and position win over sr-only.
+                                            ui.phase === 'splash'
+                                                ? 'sr-only'
+                                                : `relative flex h-12 items-center justify-between gap-3 border-2 px-4 text-[13px] uppercase transition-colors disabled:opacity-40 sm:min-w-[7rem] sm:gap-4 sm:text-[14px] ${
+                                                      ui.phase === 'title' ? 'sm:sr-only' : ''
+                                                  } ${
+                                                      i === 0
+                                                          ? 'col-span-2 border-foreground bg-foreground text-background enabled:hover:opacity-85'
+                                                          : 'border-white/30 enabled:hover:border-foreground enabled:hover:bg-white/10'
+                                                  }`
+                                        }
                                     >
                                         <span className="truncate">
                                             {a.label}
