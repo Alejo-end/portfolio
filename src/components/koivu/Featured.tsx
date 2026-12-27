@@ -164,6 +164,9 @@ function Row({ item, lead }: { item: FeaturedItem; lead: boolean }) {
                         key={m.src}
                         href={item.href}
                         aria-label={i === 0 ? item.title : undefined}
+                        // Only the first picture is a link for keyboards and screen
+                        // readers; the rest repeat it.
+                        aria-hidden={i === 0 ? undefined : true}
                         tabIndex={i === 0 ? undefined : -1}
                         className="plain relative h-[56vw] shrink-0 bg-secondary sm:h-[34vw] lg:h-[20vw] lg:max-h-[26rem]"
                     >

@@ -19,7 +19,7 @@ export const projects: Project[] = [
       {
         src: "/videos/afterhear-demo.mp4",
         poster: "/videos/afterhear-demo-poster.jpg",
-        caption: "demo film, Kallio",
+        caption: "demo film",
         credits: [
           [
             { text: "Map" },
@@ -72,7 +72,7 @@ export const projects: Project[] = [
       { label: "speakers", value: "6.1 ring · stereo fallback" },
       { label: "room", value: "Sound Lab 1, Marsio, Aalto" },
       { label: "control", value: "MIDI keyboard · nanoKONTROL2" },
-      { label: "recording", value: "Jaakko Arola, Hadi Hrekes, Wilson Tanner Smith (Something Else), Kallio" },
+      { label: "recording", value: "Jaakko Arola, Hadi Hrekes, Wilson Tanner Smith (Something Else)" },
       { label: "recorder", value: "Zoom H6" },
       { label: "edit", value: "Bitwig: normalize, trim" },
     ],
@@ -104,10 +104,8 @@ export const projects: Project[] = [
       specs: [{ label: "output", value: "CC · pitch bend" }],
       materials: ["Squier Mustang", "copper-clad board"],
       software: ["KiCad", "Arduino"],
-      githubUrl: "https://github.com/Alejo-end/midiguitar",
       liveUrl: "https://digital-fabrication-1baba0.gitlab.io/assignments/final-project.html",
     },
-    githubUrl: "https://github.com/Alejo-end/midiguitar",
     liveUrl: "https://alejo-end.github.io/reins/",
     year: 2026,
   },
@@ -152,7 +150,6 @@ export const projects: Project[] = [
     software: ["Lua", "PolyPerc"],
     alias: "snu",
     kind: "sound",
-    githubUrl: "https://github.com/absurd-turtle/snu",
     year: 2026,
     galleryLayout: "grid",
   },

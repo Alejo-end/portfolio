@@ -66,8 +66,12 @@ export function SiteFooter() {
             {/* Room on the right for the two game buttons pinned to that corner,
                 which would otherwise sit on top of the theme switch. */}
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border pt-3 font-mono text-xs text-muted-foreground sm:pr-28">
-                {/* The maker's mark, small, the way it sits on the plate. */}
-                <AdlMark className="h-8 w-8 shrink-0 text-foreground" />
+                {/* The maker's mark, small, the way it sits on the plate, and the
+                    sign-off that every project site ends with. */}
+                <span className="flex items-center gap-2.5">
+                    <AdlMark className="h-8 w-8 shrink-0 text-foreground" />
+                    <span className="text-foreground">Made by Alejandro?</span>
+                </span>
                 <span>© {built.getFullYear()} Alejandro De Leon</span>
                 <span>updated {updated}</span>
                 <span className="sm:ml-auto">
