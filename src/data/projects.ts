@@ -96,7 +96,7 @@ const allProjects: Project[] = [
     videos: [{ src: "/videos/reins-guitar.mp4", poster: "/videos/reins-guitar-poster.jpg", caption: "guitar side, first version" }],
     videosAt: "end",
     galleryLayout: "grid",
-    prototype: {
+    prototypes: [{
       title: "MIDI Guitar",
       alias: "midiguitar",
       year: 2026,
@@ -106,7 +106,7 @@ const allProjects: Project[] = [
       materials: ["Squier Mustang", "copper-clad board"],
       software: ["KiCad", "Arduino"],
       liveUrl: "https://digital-fabrication-1baba0.gitlab.io/assignments/final-project.html",
-    },
+    }],
     liveUrl: "https://alejo-end.github.io/reins/",
     year: 2026,
   },
@@ -129,7 +129,7 @@ const allProjects: Project[] = [
       { label: "case", value: "printed shieldXL case, black PETG" },
       { label: "dsp", value: "own UGens in C++ (FourStretch)" },
     ],
-    prototype: {
+    prototypes: [{
       title: "Mangler",
       alias: "mangler",
       year: 2026,
@@ -138,19 +138,17 @@ const allProjects: Project[] = [
       materials: ["norns"],
       software: ["Lua", "SuperCollider", "softcut"],
     },
+    {
+      title: "snu",
+      alias: "snu",
+      year: 2026,
+      description:
+        "8-step sequencer for norns and grid. Four tracks, notes or CC, per-step velocity, length, mute and skip, pattern chaining. Screenshots come from a headless simulator I wrote.",
+      materials: ["norns", "monome grid"],
+      software: ["Lua", "PolyPerc"],
+    }],
     githubUrl: "https://github.com/Alejo-end/four",
     liveUrl: "https://alejo-end.github.io/four-site/",
-    year: 2026,
-    galleryLayout: "grid",
-  },
-  {
-    title: "snu",
-    description:
-      "8-step sequencer for norns and grid. Four tracks, notes or CC, per-step velocity, length, mute and skip, pattern chaining. Screenshots come from a headless simulator I wrote.",
-    materials: ["norns", "monome grid"],
-    software: ["Lua", "PolyPerc"],
-    alias: "snu",
-    kind: "sound",
     year: 2026,
     galleryLayout: "grid",
   },
@@ -170,7 +168,7 @@ const allProjects: Project[] = [
       { label: "update", value: "in Chrome or Edge, no program to install" },
       { label: "batch", value: "20, numbered" },
     ],
-    prototype: {
+    prototypes: [{
       title: "MIDI Host-to-Host Bridge",
       alias: "midihost",
       year: 2026,
@@ -180,7 +178,7 @@ const allProjects: Project[] = [
       software: ["KiCad", "FreeCAD", "Arduino", "TinyUSB"],
       githubUrl: "https://digital-fabrication-1baba0.gitlab.io/media/files/Midi2host.zip",
       liveUrl: "https://digital-fabrication-1baba0.gitlab.io/assignments/07_electronics-design.html",
-    },
+    }],
     liveUrl: "https://alejo-end.github.io/h2h/",
     year: 2026,
   },
@@ -210,7 +208,7 @@ const allProjects: Project[] = [
     preview: { src: "/videos/weather-preview.mp4", small: "/videos/weather-preview-small.mp4", poster: "/videos/weather-preview.jpg" },
     kind: "sound",
     downloadUrl: "/downloads/sounds_of_the_weather_turning_v2.0.zip",
-    prototype: {
+    prototypes: [{
       title: "Sounds of the Weather Turning 1.1",
       alias: "weather1",
       year: 2025,
@@ -220,7 +218,7 @@ const allProjects: Project[] = [
       // The listing holds 1.1 until version 2 goes up.
       githubUrl: "https://maxforlive.com/library/device/14101/sounds-of-the-weather-turning",
       liveUrl: "https://youtu.be/wVJ3n1L9Egk",
-    },
+    }],
     year: 2025,
   },
   {

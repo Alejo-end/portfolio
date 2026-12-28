@@ -81,7 +81,8 @@ export interface Project {
   /** Hardware facts, shown as label and value lines under the description. */
   specs?: Spec[];
   /** An earlier build folded into this page, under the main gallery. */
-  prototype?: Prototype;
+  /** Earlier versions or side projects, each shown under the main gallery. */
+  prototypes?: Prototype[];
   description: string;
   /** What the thing is made of: stock, parts, instruments. */
   materials?: string[];

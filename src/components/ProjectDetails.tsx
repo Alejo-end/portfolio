@@ -29,8 +29,8 @@ interface ProjectDetailsProps {
   /** Catalog number, e.g. "13". */
   no: string
   gallery?: GalleryFile[]
-  /** Media of the project's prototype, shown in its own section under the main gallery. */
-  prototypeGallery?: GalleryFile[]
+  /** Media of each prototype, in the order of project.prototypes, each in its own section under the main gallery. */
+  prototypeGalleries?: GalleryFile[][]
 }
 
 // Spec lines, then "materials" and "software" when the project lists them.
@@ -98,7 +98,7 @@ function HeroVideo({ src, poster, width, height }: { src: string; poster?: strin
   )
 }
 
-export function ProjectDetails({ project, no, gallery = [], prototypeGallery = [] }: ProjectDetailsProps) {
+export function ProjectDetails({ project, no, gallery = [], prototypeGalleries = [] }: ProjectDetailsProps) {
   const [carouselOpen, setCarouselOpen] = useState(false)
   const [currentIndex, setCurrentIndex] = useState(0)
   const [copied, setCopied] = useState(false)
@@ -116,8 +116,8 @@ export function ProjectDetails({ project, no, gallery = [], prototypeGallery = [
   const dialogRef = useRef<HTMLDialogElement>(null)
   // Where a finger went down in the viewer, to tell a swipe from a tap.
   const swipe = useRef<{ x: number; y: number } | null>(null)
-  // One lightbox steps through the main gallery and then the prototype's.
-  const media = [...gallery, ...prototypeGallery]
+  // One lightbox steps through the main gallery and then each prototype's.
+  const media = [gallery, ...prototypeGalleries].flat()
 
   const openCarousel = (index: number) => {
     setCurrentIndex(index)
@@ -438,7 +438,9 @@ export function ProjectDetails({ project, no, gallery = [], prototypeGallery = [
     )
   }
 
-  const prototype = project.prototype
+  const prototypes = project.prototypes ?? []
+  // Where each prototype's pictures start in the shared lightbox.
+  const offsets = prototypes.map((_, k) => gallery.length + prototypeGalleries.slice(0, k).reduce((n, g) => n + g.length, 0))
 
   return (
     <div className="space-y-10">
@@ -481,8 +483,8 @@ export function ProjectDetails({ project, no, gallery = [], prototypeGallery = [
           ? project.reactComponent
           : renderGallery(gallery, 0, project.codeSnippets, project.galleryLayout)}
       </div>
-      {prototype && (
-        <section className="space-y-6 pt-10">
+      {prototypes.map((prototype, k) => (
+        <section key={prototype.alias} className="space-y-6 pt-10">
           <SpecSheet
             tag={<KindTag kind={project.kind} />}
             meta={["prototype", String(prototype.year)]}
@@ -506,9 +508,9 @@ export function ProjectDetails({ project, no, gallery = [], prototypeGallery = [
               </div>
             )}
           </SpecSheet>
-          {renderGallery(prototypeGallery, gallery.length)}
+          {renderGallery(prototypeGalleries[k] ?? [], offsets[k])}
         </section>
-      )}
+      ))}
       {project.videosAt === "end" && renderVideos()}
       {renderCarousel()}
     </div>

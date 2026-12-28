@@ -35,7 +35,7 @@ const posters = new Map(
 
 const fileName = (pathname: string) => pathname.slice(pathname.lastIndexOf('/') + 1)
 
-const aliases = new Set(projects.flatMap((p) => (p.prototype ? [p.alias, p.prototype.alias] : [p.alias])))
+const aliases = new Set(projects.flatMap((p) => [p.alias, ...(p.prototypes ?? []).map((q) => q.alias)]))
 
 /** A project's gallery, in file name order. */
 export const getGallery = (alias: string): GalleryFile[] =>

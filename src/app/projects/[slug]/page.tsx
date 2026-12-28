@@ -43,7 +43,7 @@ export default async function ProjectPage({ params }: PageProps<'/projects/[slug
     const project = getProjectByAlias(slug)
     if (!project) notFound()
     const gallery = getGallery(slug)
-    const prototypeGallery = project.prototype ? getGallery(project.prototype.alias) : []
+    const prototypeGalleries = (project.prototypes ?? []).map((p) => getGallery(p.alias))
     const i = projects.indexOf(project)
     const prev = projects[(i - 1 + projects.length) % projects.length]
     const next = projects[(i + 1) % projects.length]
@@ -52,7 +52,7 @@ export default async function ProjectPage({ params }: PageProps<'/projects/[slug
         <main className="page">
             <PageTop>
                 <div className="space-y-12">
-                    <ProjectDetails project={{ ...project, videos }} no={projectNo(project)} gallery={gallery} prototypeGallery={prototypeGallery} />
+                    <ProjectDetails project={{ ...project, videos }} no={projectNo(project)} gallery={gallery} prototypeGalleries={prototypeGalleries} />
                     <Pager
                         prev={{ href: `/projects/${prev.alias}`, title: prev.title }}
                         index={{ href: '/projects', title: 'all projects' }}
