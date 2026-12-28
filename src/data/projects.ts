@@ -19,7 +19,7 @@ export const projects: Project[] = [
       {
         src: "/videos/afterhear-demo.mp4",
         poster: "/videos/afterhear-demo-poster.jpg",
-        caption: "demo film",
+        caption: "demo film, Kallio",
         credits: [
           [
             { text: "Map" },
@@ -72,7 +72,7 @@ export const projects: Project[] = [
       { label: "speakers", value: "6.1 ring · stereo fallback" },
       { label: "room", value: "Sound Lab 1, Marsio, Aalto" },
       { label: "control", value: "MIDI keyboard · nanoKONTROL2" },
-      { label: "recording", value: "Jaakko Arola, Hadi Hrekes, Wilson Tanner Smith (Something Else)" },
+      { label: "recording", value: "Jaakko Arola, Hadi Hrekes, Wilson Tanner Smith (Something Else), Kallio" },
       { label: "recorder", value: "Zoom H6" },
       { label: "edit", value: "Bitwig: normalize, trim" },
     ],
