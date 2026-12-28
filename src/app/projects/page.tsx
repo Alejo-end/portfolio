@@ -16,6 +16,11 @@ const isClip = (pathname: string) => /\.mp4$/i.test(pathname)
 
 export default function ProjectsPage() {
     const cards: ProjectCard[] = projects.map((project) => {
+        // A redacted project shows a blacked out file instead of its media.
+        if (project.redacted) {
+            const { alias, title, year, kind } = project
+            return { no: projectNo(project), alias, title, year, kind, burst: [], redacted: true }
+        }
         const gallery = getGallery(project.alias)
         const images = gallery.filter((b) => isImagePath(b.pathname)).map((b) => b.url)
         const cover = project.preview?.poster ?? project.videos?.[0]?.poster ?? images[0] ?? gallery.find((b) => b.poster)?.poster

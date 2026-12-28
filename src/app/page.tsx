@@ -18,6 +18,11 @@ export const metadata: Metadata = {
 
 export default function Home() {
     const rows: IndexRow[] = projects.map((project) => {
+        // A redacted project sends only what stays readable.
+        if (project.redacted) {
+            const { alias, title, year, kind } = project;
+            return { no: projectNo(project), alias, title, year, kind, description: "", redacted: true };
+        }
         const gallery = getGallery(project.alias);
         const cover =
             project.videos?.[0]?.poster ??
@@ -40,7 +45,7 @@ export default function Home() {
     const featured: FeaturedItem[] = [];
     for (const alias of FEATURED) {
         const project = projects.find((p) => p.alias === alias);
-        if (!project) continue;
+        if (!project || project.redacted) continue;
         const gallery = getGallery(project.alias);
         // A project's preview loop stands in for its longer clips here.
         const { preview } = project;

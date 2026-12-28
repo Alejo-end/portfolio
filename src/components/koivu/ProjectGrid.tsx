@@ -8,6 +8,7 @@ import type { ProjectKind } from '@/app/types'
 import { Picture } from '@/components/Picture'
 import { addXp } from '@/lib/xp'
 import { kinds } from './kinds'
+import { RedactedCover, RedactedTag } from './Redacted'
 import { SoundBadge } from './SoundBadge'
 
 export interface ProjectCard {
@@ -25,6 +26,8 @@ export interface ProjectCard {
     video?: string
     /** Some of its media has audio. */
     sound?: boolean
+    /** Shown as a redacted file in place of a cover. */
+    redacted?: boolean
 }
 
 const filters: Filter[] = ['all', 'hardware', 'sound', 'image', 'web']
@@ -142,7 +145,9 @@ function Tile({ card, order }: { card: ProjectCard; order: number }) {
         <li ref={ref} {...bind} className="enter mb-10 break-inside-avoid">
             <Link href={`/projects/${card.alias}`} className="plain group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 <div className="relative overflow-hidden bg-secondary">
-                    {card.cover ? (
+                    {card.redacted ? (
+                        <RedactedCover />
+                    ) : card.cover ? (
                         <Picture
                             src={card.cover}
                             alt=""
@@ -192,6 +197,7 @@ function Tile({ card, order }: { card: ProjectCard; order: number }) {
                     <span className="text-muted-foreground">{card.no}</span>
                     <span className="flex-1 truncate font-sans text-[13px] font-semibold tracking-tight group-hover:underline">{card.title}</span>
                     {card.sound && <SoundBadge className="bg-secondary" />}
+                    {card.redacted && <RedactedTag className="text-[10px]" />}
                     <span className="text-muted-foreground">{card.year}</span>
                 </div>
             </Link>

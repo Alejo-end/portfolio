@@ -1,9 +1,9 @@
 import { Project } from "@/app/types"
 
-const allProjects: Project[] = [
+export const projects: Project[] = [
   {
     title: "Afterhear",
-    hidden: true,
+    redacted: true,
     description:
       "A pocket field recorder that keeps the past. It is always listening and holds the last 25 seconds. A bird, a door, a tram bell: you hear it, then press KEEP, and the sound that already happened is saved. Left alone, it keeps a sound diary of the place. A new idea, Day in a minute, turns one day of that diary into one minute of sound. A soft white case, a ring of purple light round the key, no screen. In development: the board and the case are drawn and checked, and the first build is next.",
     software: ["KiCad", "FreeCAD", "Arduino", "three.js"],
@@ -283,9 +283,6 @@ const allProjects: Project[] = [
 export function projectNo(project: Project): string {
     return String(projects.length - projects.indexOf(project))
 }
-
-// Only the projects shown on the site.
-export const projects: Project[] = allProjects.filter((p) => !p.hidden)
 
 export function getProjectByAlias(alias: string): Project | undefined {
     return projects.find(project => project.alias === alias)

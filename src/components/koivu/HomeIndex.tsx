@@ -9,6 +9,7 @@ import { addXp } from '@/lib/xp'
 import { kinds } from './kinds'
 import { Module } from './Module'
 import { NumberSky } from './NumberSky'
+import { RedactedLines, RedactedTag } from './Redacted'
 import { SoundBadge } from './SoundBadge'
 import { SiteSpines, Spine, SpineLabel } from './Spines'
 
@@ -30,6 +31,8 @@ export interface IndexRow {
     cover?: string
     coverSize?: { width: number; height: number }
     sound?: boolean
+    /** Shown as a redacted file: no description, no cover. */
+    redacted?: boolean
 }
 
 type Focus = { kind: ProjectKind } | { alias: string } | null
@@ -224,11 +227,18 @@ export function HomeIndex({ rows, featured, work }: { rows: IndexRow[]; featured
                                     <span className={`truncate text-sm font-semibold tracking-tight ${state ? 'underline underline-offset-2' : ''}`}>
                                         {row.title}
                                         {row.sound && <SoundBadge className="ml-2 bg-secondary align-middle" label={false} />}
+                                        {row.redacted && <RedactedTag className="ml-2 align-middle text-[10px]" />}
                                     </span>
                                     <span className="hidden sm:block">
                                         <span className="bg-secondary px-1 font-mono text-[11px]">{kinds[row.kind].label}</span>
                                     </span>
-                                    <span className="hidden truncate text-xs text-muted-foreground sm:block">{row.description}</span>
+                                    {row.redacted ? (
+                                        <span className="hidden text-xs sm:block">
+                                            <RedactedLines widths={[58]} className="translate-y-[0.1em]" />
+                                        </span>
+                                    ) : (
+                                        <span className="hidden truncate text-xs text-muted-foreground sm:block">{row.description}</span>
+                                    )}
                                     <span className="text-right font-mono text-[11px] text-muted-foreground">{row.year}</span>
                                 </Link>
                             </li>
