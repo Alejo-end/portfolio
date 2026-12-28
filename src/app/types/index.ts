@@ -72,6 +72,8 @@ export interface Prototype {
 export type ProjectKind = "hardware" | "sound" | "image" | "web";
 
 export interface Project {
+  /** Kept in the data but left off the site, for a project being reworked. */
+  hidden?: boolean;
   title: string;
   alias: string;
   /** Picks the project's palette color and its filter tab on the index. */
