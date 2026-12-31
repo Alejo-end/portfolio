@@ -1,45 +1,28 @@
 'use client'
 
-import { useRef, type KeyboardEvent } from 'react'
-import { AdlMark } from './AdlMark'
+import { useEffect, useRef } from 'react'
+import { adlPress } from './adl-press'
 
-// The ADL monogram at the top of every page. Four presses within two seconds
-// open it in 3D. three.js and the scene load only then (adl-egg.ts).
-export function AdlEggMark({ className = '' }: { className?: string }) {
-    const presses = useRef<number[]>([])
-    const open = useRef(false)
-
-    const press = (el: HTMLElement) => {
-        const now = performance.now()
-        presses.current = presses.current.filter((t) => now - t < 2000)
-        presses.current.push(now)
-        if (presses.current.length < 4 || open.current) return
-        presses.current = []
-        open.current = true
-        const closed = () => {
-            open.current = false
-        }
-        import('./adl-egg')
-            .then((m) => m.openEgg(el, closed) || closed())
-            .catch(closed)
-    }
-
-    const onKeyDown = (e: KeyboardEvent<HTMLSpanElement>) => {
-        if ((e.key !== 'Enter' && e.key !== ' ') || e.repeat) return
-        e.preventDefault()
-        press(e.currentTarget)
-    }
-
-    return (
-        <span
-            role="button"
-            tabIndex={0}
-            aria-label="ADL monogram"
-            onClick={(e) => press(e.currentTarget)}
-            onKeyDown={onKeyDown}
-            className={`adl block cursor-pointer touch-manipulation select-none text-foreground [-webkit-tap-highlight-color:transparent] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring ${className}`}
-        >
-            <AdlMark decorative className="block h-full w-full" />
-        </span>
-    )
+// The ADL monogram at the top left of every page, the same as on the four,
+// H2H and REINS sites: the drawing (adl-mark.ts) is made on the server and
+// passed in, and four quick presses open it in 3D (adl-press.ts, adl-egg.ts).
+export function AdlEggMark({ svg }: { svg: string }) {
+    const ref = useRef<HTMLSpanElement>(null)
+    useEffect(() => {
+        if (!ref.current) return
+        // The page's own cursor is drawn under the overlay, so the system cursor
+        // comes back while it is open.
+        const html = document.documentElement
+        let cursor = false
+        return adlPress(ref.current, {
+            lock: () => {
+                cursor = html.classList.contains('has-cursor')
+                html.classList.remove('has-cursor')
+            },
+            unlock: () => {
+                if (cursor) html.classList.add('has-cursor')
+            },
+        })
+    }, [])
+    return <span ref={ref} className="adl" role="button" tabIndex={0} aria-label="ADL monogram" dangerouslySetInnerHTML={{ __html: svg }} />
 }
