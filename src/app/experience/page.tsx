@@ -31,7 +31,7 @@ export default function WorkExperience() {
                     <ol className="font-mono text-[11px]">
                         {workExperiences.map((job, i) => (
                             <li key={job.company}>
-                                <a href={`#${experienceId(job)}`} className="plain flex gap-3 border-b border-border py-1.5 hover:bg-secondary">
+                                <a href={`#${experienceId(job)}`} className="row-wipe plain flex gap-3 border-b border-border py-1.5 focus-visible:outline-none">
                                     <span className="w-4 text-muted-foreground">{workExperiences.length - i}</span>
                                     <span className="flex-1 truncate">{job.company}</span>
                                     <span className="text-muted-foreground">{shortYears(job.duration)}</span>

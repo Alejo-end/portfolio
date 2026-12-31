@@ -9,8 +9,6 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { Cursor } from "@/components/koivu/Cursor";
 import { SnakeButton } from "@/components/koivu/SnakeButton";
 import { siteUrl } from "@/lib/site";
-import { AdlEggMark } from "@/components/AdlEggMark";
-import { adlSvg } from "@/components/adl-mark";
 
 // Both Geist files are cut down to Latin, punctuation, arrows and shapes
 // (pyftsubset --unicodes="U+0020-007E,U+00A0-024F,U+02C6-02DD,U+0300-036F,
@@ -61,10 +59,6 @@ export default function RootLayout({
       >
         <Providers>
           <div className="flex min-h-screen flex-col">
-            {/* The maker's monogram at the top left, as on the product sites (components/adl.css). */}
-            <header className="adl-bar">
-              <AdlEggMark svg={adlSvg()} />
-            </header>
             <div className="flex-1">{children}</div>
             <SiteFooter />
           </div>

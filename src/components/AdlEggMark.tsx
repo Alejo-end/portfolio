@@ -3,9 +3,9 @@
 import { useEffect, useRef } from 'react'
 import { adlPress } from './adl-press'
 
-// The ADL monogram at the top left of every page, the same as on the four,
-// H2H and REINS sites: the drawing (adl-mark.ts) is made on the server and
-// passed in, and four quick presses open it in 3D (adl-press.ts, adl-egg.ts).
+// The ADL monogram with the site spines (Spines.tsx), the same mark as on the
+// four, H2H and REINS sites: the drawing (adl-mark.ts) is passed in, and four
+// quick presses open it in 3D (adl-press.ts, adl-egg.ts).
 export function AdlEggMark({ svg }: { svg: string }) {
     const ref = useRef<HTMLSpanElement>(null)
     useEffect(() => {

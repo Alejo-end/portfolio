@@ -144,7 +144,7 @@ function Tile({ card, order }: { card: ProjectCard; order: number }) {
     return (
         <li ref={ref} {...bind} className="enter mb-10 break-inside-avoid">
             <Link href={`/projects/${card.alias}`} className="plain group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                <div className="relative overflow-hidden bg-secondary">
+                <div className="tile-zoom relative overflow-hidden bg-secondary">
                     {card.redacted ? (
                         <RedactedCover />
                     ) : card.cover ? (

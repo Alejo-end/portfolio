@@ -75,10 +75,33 @@
 }
 
 @layer components {
-  /* The band at the top of every page that holds the ADL monogram. */
-  .adl-bar {
+  /* The ADL monogram sits with the site spines here (Spines.tsx), not in a
+     band at the top as on the product sites, so it joins the flow of the
+     column. The 44 px target hangs 6 px out so the drawing lines up with the
+     links. adl.css itself is shared and stays as it is. */
+  .spines-adl {
+    /* the ink of the column it sits in, so it reads on the dark metro page too */
+    --adl-ink: currentColor;
+  }
+
+  .spines-adl .adl {
     position: relative;
-    height: calc(64px + env(safe-area-inset-top, 0px));
+    top: auto;
+    left: auto;
+    margin: -6px;
+  }
+
+  /* Above the links on phones, under the spines from lg up. */
+  @media (min-width: 1024px) {
+    .spines-adl .adl {
+      order: 1;
+    }
+
+    /* The spines run about 114 px; a whole number keeps the mark under them
+       on whole pixels, which its drawing needs to stay sharp (adl-mark.ts). */
+    .spines-adl > nav {
+      height: 120px;
+    }
   }
 
   /* The page runs edge to edge, a few pixels in from the screen. */
@@ -165,6 +188,63 @@ img[data-developing] {
       animation-timeline: view();
       animation-range: entry 0% entry 9rem;
     }
+  }
+}
+
+/* Selected text inverts, ink for paper, like the buttons and the terms. */
+::selection {
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+}
+
+/* A list row (the project and work lists) fills with gray from the left when
+   it is pointed at, focused, or on touch screens crosses the middle of the
+   screen (.is-on), so the eye can follow it across the wide columns. */
+.row-wipe {
+  background-image: linear-gradient(hsl(var(--secondary)), hsl(var(--secondary)));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+}
+
+.row-wipe:hover,
+.row-wipe:focus-visible,
+.row-wipe.is-on {
+  background-size: 100% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .row-wipe {
+    transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s ease;
+  }
+}
+
+/* A project tile's picture leans in a little while it is pointed at. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .tile-zoom > * {
+    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .group:hover .tile-zoom > *,
+  .group:focus-visible .tile-zoom > * {
+    transform: scale(1.03);
+  }
+}
+
+/* The arrows of the pager step toward where they lead. */
+@media (prefers-reduced-motion: no-preference) {
+  .nudge {
+    display: inline-block;
+    transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  a:hover > .nudge-l,
+  a:focus-visible > .nudge-l {
+    transform: translateX(-4px);
+  }
+
+  a:hover > .nudge-r,
+  a:focus-visible > .nudge-r {
+    transform: translateX(4px);
   }
 }
 
