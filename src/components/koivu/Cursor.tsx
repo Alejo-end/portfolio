@@ -6,7 +6,7 @@ import { getXp, levelOf } from '@/lib/xp'
 const CELL = 8
 const MAX_TAIL = 14
 
-const isTarget = (el: Element | null) => !!el?.closest?.('a, button, [role="application"], [role="tab"]')
+const isTarget = (el: Element | null) => !!el?.closest?.('a, button, [role="button"], [role="application"], [role="tab"]')
 
 // A square cursor that drags a pixel snake behind it. The snake grows a
 // little with every level. Mouse and trackpad only, and never when the OS asks

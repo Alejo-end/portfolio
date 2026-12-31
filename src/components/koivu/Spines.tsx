@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { GameLink } from './GameLink'
+import { AdlEggMark } from '../AdlEggMark'
 
 // The site's only navigation: links set on their sides like book spines, at
 // the left edge of the top of every page. There is no header bar. On phones,
@@ -44,34 +45,41 @@ export function SpineLabel({ children }: { children: ReactNode }) {
     return <span className="font-mono text-[11px] text-muted-foreground [writing-mode:vertical-rl]">{children}</span>
 }
 
-/** The site's spines, labeled "site". Place it in the first column of a page's top row. */
+/**
+ * The site's spines, labeled "site", with the ADL monogram: above the links on
+ * phones, under the spines from lg up. Place it in the first column of a
+ * page's top row.
+ */
 export function SiteSpines({ className = '' }: { className?: string }) {
     const pathname = usePathname()
     return (
-        <nav aria-label="Site" className={`flex flex-wrap items-baseline gap-x-4 gap-y-2 font-mono text-[13px] lg:flex-nowrap lg:items-start lg:gap-1 lg:text-xs ${className}`}>
-            <span className="text-muted-foreground lg:hidden">site</span>
-            <span className="hidden lg:block">
-                <SpineLabel>site</SpineLabel>
-            </span>
-            {/* One link per page: a word in a line on phones, a spine from lg up. */}
-            {SITE.map((item) => {
-                const on = here(pathname, item.href)
-                // The game's link fetches the game only when reached for.
-                const Item = item.href === '/metro' ? GameLink : Link
-                return (
-                    <Item
-                        key={item.href}
-                        href={item.href}
-                        aria-current={on ? 'page' : undefined}
-                        className={`plain flex items-center gap-1.5 underline-offset-2 hover:underline focus-visible:underline focus-visible:outline-none lg:[writing-mode:vertical-rl] ${on ? 'max-lg:underline' : ''}`}
-                    >
-                        <span aria-hidden className={`hidden h-2 w-2 shrink-0 rounded-full border border-foreground lg:inline-block ${on ? 'bg-foreground' : ''}`} />
-                        {item.label}
-                        {item.note && <span className="hidden text-muted-foreground lg:inline">{item.note}</span>}
-                    </Item>
-                )
-            })}
-        </nav>
+        <div className={`flex flex-col items-start gap-4 lg:gap-6 ${className}`}>
+            <AdlEggMark className="h-7 w-7 lg:order-last" />
+            <nav aria-label="Site" className="flex flex-wrap items-baseline gap-x-4 gap-y-2 font-mono text-[13px] lg:flex-nowrap lg:items-start lg:gap-1 lg:text-xs">
+                <span className="text-muted-foreground lg:hidden">site</span>
+                <span className="hidden lg:block">
+                    <SpineLabel>site</SpineLabel>
+                </span>
+                {/* One link per page: a word in a line on phones, a spine from lg up. */}
+                {SITE.map((item) => {
+                    const on = here(pathname, item.href)
+                    // The game's link fetches the game only when reached for.
+                    const Item = item.href === '/metro' ? GameLink : Link
+                    return (
+                        <Item
+                            key={item.href}
+                            href={item.href}
+                            aria-current={on ? 'page' : undefined}
+                            className={`plain flex items-center gap-1.5 underline-offset-2 hover:underline focus-visible:underline focus-visible:outline-none lg:[writing-mode:vertical-rl] ${on ? 'max-lg:underline' : ''}`}
+                        >
+                            <span aria-hidden className={`hidden h-2 w-2 shrink-0 rounded-full border border-foreground lg:inline-block ${on ? 'bg-foreground' : ''}`} />
+                            {item.label}
+                            {item.note && <span className="hidden text-muted-foreground lg:inline">{item.note}</span>}
+                        </Item>
+                    )
+                })}
+            </nav>
+        </div>
     )
 }
 
